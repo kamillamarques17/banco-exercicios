@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Perfil e Chat — Portal Luth</title>
+
+<link rel="icon" href="imgs/favicon.ico" type="image/icon-x">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:wght@600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+
+<style>
+
+:root{
+  --azul:#6DAEDB;
+  --azul-escuro:#4E9BCC;
+  --roxo:#A855F7;
+  --roxo-escuro:#9333EA;
+  --laranja:#F59E0B;
+  --tinta:#0F172A;
+  --suave:#6B7280;
+  --cartao:#ffffff;
+  --cinza-claro:#F3F4F6;
+  --raio:14px;
+  --sombra:0 6px 20px rgba(15,23,42,.06);
+}
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Inter',sans-serif;}
+body{
+  background: url('imgs/fundo.png') no-repeat center center fixed;
+  background-size: cover;
+  color: var(--tinta);
+  line-height: 1.6;
+  padding:20px;
+}
+.container-externa{
+  max-width:1100px;
+  margin:30px auto;
+  padding:25px;
+  background:rgba(255,255,255,0.5);
+  border-radius:var(--raio);
+  box-shadow:var(--sombra);
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:20px;
+}
+
+/* Seta Voltar */
+.botao-voltar {
+  background:linear-gradient(90deg,var(--azul),var(--azul-escuro));
+  color:#fff;
+  border:none;
+  border-radius:var(--raio);
+  padding:8px 14px;
+  font-weight:600;
+  cursor:pointer;
+  font-size:0.9rem;
+  box-shadow: var(--sombra);
+  width: 95px;
+  margin-bottom:20px;
+  display:flex;
+  align-items:center;
+  justify-content:flex-start;
+  gap:8px;
+}
+.botao-voltar:hover {opacity:.9;}
+
+/* Cards Internos */
+.card{
+  background:var(--cartao);
+  border-radius:var(--raio);
+  padding:20px;
+  display:flex;
+  flex-direction:column;
+  gap:15px;
+}
+
+/* Perfil */
+.card-perfil{
+  display:flex;
+  align-items:center;
+  gap:20px;
+}
+.card-perfil img{
+  width:90px;
+  height:90px;
+  border-radius:50%;
+  border:3px solid var(--roxo);
+  object-fit:cover;
+}
+.card-perfil .info{
+  flex:1;
+}
+.card-perfil .info h3{
+  font-size:1.4rem;
+  font-weight:700;
+}
+.card-perfil .info small{
+  display:block;
+  color:var(--suave);
+  margin-top:4px;
+  font-size:0.9rem;
+}
+.status{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  margin-top:8px;
+}
+.status .bolinha{
+  width:12px;
+  height:12px;
+  border-radius:50%;
+  background:#9CA3AF; 
+  border:2px solid #6B7280;
+}
+.status span{color:#6B7280;}
+
+/* Grid de Dados */
+.dados-grid{
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:15px;
+}
+.dado{
+  background:var(--cinza-claro);
+  border-radius:var(--raio);
+  padding:12px 15px;
+}
+.dado strong{display:block;color:var(--tinta);}
+.dado small{color:var(--suave);font-size:0.85rem;}
+
+/* Histórico Profissional */
+.card-historico{
+  background:var(--cinza-claro);
+  border-radius:var(--raio);
+  padding:15px;
+}
+
+/* Chat */
+.card-chat{
+  display:flex;
+  flex-direction:column;
+  height:100%;
+}
+.chat-header{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  margin-bottom:10px;
+  position: relative;
+}
+.chat-header img{
+  width:40px;
+  height:40px;
+  border-radius:50%;
+  object-fit:cover;
+  border:2px solid var(--roxo);
+}
+.chat-header .info span{font-weight:600;}
+.chat-header .info small{color:var(--suave);}
+
+.tres-pontinhos {
+  margin-left: auto;
+  font-size: 1.4rem;
+  color: var(--suave);
+  cursor: pointer;
+}
+
+/* Data do Chat */
+.data-chat {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 8px;
+}
+.data-chat button {
+  background: var(--cinza-claro);
+  color: var(--tinta);
+  border: 1px solid #ccc;
+  border-radius: 20px;
+  padding: 4px 12px;
+  font-size: 0.75rem;
+  cursor: default;
+}
+
+.card-mensagens{
+  flex:1;
+  border-radius:var(--raio);
+  padding:12px;
+  background: var(--cinza-claro);
+  box-shadow:var(--sombra);
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+  overflow-y:auto;
+}
+
+/* Mensagens */
+.msg{
+  display:flex;
+  gap:10px;
+  max-width:80%;
+  padding:8px 12px;
+  border-radius:var(--raio);
+  font-size:0.9rem;
+}
+.msg-remetente{
+  align-self:flex-end;
+  background:#fff;
+  flex-direction:row-reverse;
+}
+.msg-atendente{
+  align-self:flex-start;
+  background:var(--roxo);
+  color:#fff;
+  flex-direction:row;
+  margin-bottom: -5px;
+}
+.msg img{
+  width:30px;
+  height:30px;
+  border-radius:50%;
+  object-fit:cover;
+  border:1px solid var(--roxo);
+}
+
+.msg-acoes{
+  display:flex;
+  gap:15px;
+  margin-bottom:8px;
+}
+.msg-acoes button{
+  background:none;
+  border:none;
+  color:var(--suave);
+  cursor:pointer;
+  font-size:0.85rem;
+  display:flex;
+  align-items:center;
+  gap:4px;
+  padding-top: 1px;
+}
+.msg-acoes button i{font-size:16px;}
+
+.chat-input{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  margin-top:10px;
+  position: relative;
+}
+.chat-input input{
+  flex:1;
+  padding:10px 36px 10px 10px;
+  border-radius:var(--raio);
+  border:1px solid #ccc;
+}
+.chat-input .icone-clipe {
+  position: absolute;
+  right:80px;
+  top:50%;
+  transform: translateY(-50%);
+  font-size:20px;
+  color:#9CA3AF;
+  cursor:pointer;
+  margin-right:5px;
+}
+.chat-input button{
+  background:#9CA3AF;
+  color:#fff;
+  border:none;
+  padding:10px 16px;
+  border-radius:var(--raio);
+  cursor:pointer;
+  font-weight:600;
+}
+
+/* Avaliação */
+.avaliacao{
+  margin-top:10px;
+}
+.avaliacao label{
+  font-weight:600;
+  color:var(--suave);
+  display:block;
+  margin-bottom:6px;
+}
+.avaliacao select{
+  padding:10px;
+  border-radius:var(--raio);
+  border:1px solid #ccc;
+  font-size:0.9rem;
+  font-weight:500;
+  cursor:pointer;
+  background:#f3f4f6;
+  color:var(--tinta);
+}
+.avaliacao button{
+  margin-top:8px;
+  height:40px;
+  background:linear-gradient(90deg,var(--roxo),var(--roxo-escuro));
+  color:#fff;
+  border:none;
+  border-radius:var(--raio);
+  padding:0 14px;
+  cursor:pointer;
+  font-weight:600;
+}
+.avaliacao button:hover{opacity:.9;}
+
+/* Footer */
+footer {
+  margin-top:30px;
+  padding:18px 15px; 
+  color:#0F172A;
+  text-align:center;
+  font-size:14px;
+}
+footer .footer-top {
+  margin-bottom:12px;
+  font-family:'Playfair Display', serif;
+  font-size:16px;
+}
+footer .footer-links {
+  display:grid;
+  grid-template-columns: repeat(3, 1fr);
+  max-width:650px;
+  margin:0 auto 12px auto;
+  gap:6px;
+}
+footer .footer-links a {
+  display:block;
+  color:#0F172A;
+  text-decoration:none;
+  margin:2px 0;
+  font-size:13px;
+}
+footer .footer-links a:hover { text-decoration:underline; }
+footer .footer-selos {
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:10px;
+  max-width:450px;
+  margin:0 auto 12px auto;
+}
+footer .footer-selos img {
+  width:45px;
+  margin:auto;
+  display:block;
+}
+footer .footer-selos img {
+  width: 50px;
+}
+footer .footer-selos img.maior {
+  width: 90px;
+}
+footer .footer-bottom {
+  margin-top:6px;
+  font-size:12px;
+  color:#374151;
+}
+</style>
+</head>
+<body>
+
+<div class="container-externa">
+
+  <!-- Perfil da Atendente -->
+  <div class="card">
+    <button class="botao-voltar" onclick="window.location.href='acompanharchamado.html'">< &nbsp;Voltar</button>
+
+    <div class="card-perfil">
+      <img src="imgs/maria.jpeg" alt="Maria Souza">
+      <div class="info">
+        <h3>Maria Souza</h3>
+        <small>Atendente Técnica Sênior</small>
+        <div class="status">
+          <div class="bolinha"></div>
+          <span>Offline • Visto por último há 2h</span>
+        </div>
+      </div>
+    </div>
+
+    <h2>Histórico Profissional</h2>
+    <div class="card-historico">
+      Maria Souza possui <strong>8 anos de experiência</strong> em suporte técnico e atendimento ao cliente. Atuou em grandes empresas de tecnologia e hoje integra o time do Portal Luth, sendo reconhecida pela agilidade e cordialidade no trato com os clientes.
+    </div>
+
+    <div class="dados-grid">
+      <div class="dado"><strong>Chamados Atendidos</strong><small>98</small></div>
+      <div class="dado"><strong>Chamados Pendentes</strong><small>7</small></div>
+      <div class="dado"><strong>Cobre custos</strong><small>Sim</small></div>
+      <div class="dado"><strong>Chegará até sua casa</strong><small>Carro</small></div>
+    </div>
+
+    <div class="avaliacao">
+      <label>Avalie a profissional:</label>
+      <select>
+        <option>⭐ 1 — Muito Ruim</option>
+        <option>⭐⭐ 2 — Ruim</option>
+        <option>⭐⭐⭐ 3 — Regular</option>
+        <option>⭐⭐⭐⭐ 4 — Bom</option>
+        <option>⭐⭐⭐⭐⭐ 5 — Excelente</option>
+      </select>
+      <button>Enviar Avaliação</button>
+    </div>
+  </div>
+
+  <!-- Chat -->
+  <div class="card card-chat">
+    <div class="chat-header">
+      <img src="imgs/maria.jpeg" alt="Maria Souza">
+      <div class="info">
+        <span>Maria Souza</span>
+        <small>Visto por último há 2h • Offline</small>
+      </div>
+      <div class="tres-pontinhos">⋯</div>
+    </div>
+
+    <div class="card-mensagens">
+      <div class="data-chat">
+        <button>05 set. 2025</button>
+      </div>
+
+      <div class="msg msg-remetente">
+        <img src="imgs/val.jpg" alt="Cliente">
+        <div>Oi Maria, gostaria de saber quando você vai chegar até minha residência.</div>
+      </div>
+
+      <div class="msg msg-atendente">
+        <img src="imgs/maria.jpeg" alt="Maria Souza">
+        <div style="margin-top:3px;">Olá! Estarei aí em até 2 horas.</div>
+      </div>
+
+      <div class="msg-acoes">
+        <button><i class="material-icons">reply</i> Responder</button>
+        <button><i class="material-icons">report</i> Reportar</button>
+      </div>
+    </div>
+
+    <div class="chat-input">
+      <input type="text" placeholder="Digite...">
+      <i class="material-icons icone-clipe">attach_file</i>
+      <button>Enviar</button>
+    </div>
+  </div>
+
+</div>
+
+<!-- Footer -->
+<footer>
+  <div class="footer-top">
+    <div>Portal Luth</div>
+    <small style="font-family:'Inter'">Help Desk Social</small>
+  </div>
+  <div class="footer-links">
+    <div>
+      <a href="#">Suporte</a>
+      <a href="#">Perguntas Frequentes</a>
+    </div>
+    <div>
+      <a href="#">SAC</a>
+      <a href="#">Contato</a>
+    </div>
+    <div>
+      <a href="#">Termos</a>
+      <a href="#">Privacidade</a>
+    </div>
+  </div>
+  <div class="footer-selos">
+    <img src="imgs/ssl.png" alt="SSL" class="maior">
+    <img src="imgs/visa.png" alt="Visa">
+    <img src="imgs/reclameaqui.png" alt="Reclame Aqui" class="maior">
+    <img src="imgs/procon.png" alt="Procon">
+  </div>
+  <div class="footer-bottom">Ⓒ 2025 Portal Luth — Todos os direitos reservados</div>
+</footer>
+
+</body>
+</html>

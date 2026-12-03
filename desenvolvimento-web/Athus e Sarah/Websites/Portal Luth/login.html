@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="imgs/favicon.ico" type="image/icon-x">
+<title>Login — Portal Luth</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:wght@600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+
+<style>
+:root{
+  --roxo:#A855F7;
+  --roxo-escuro:#9333EA;
+  --azul:#3B82F6;
+  --branco:#FFFFFF;
+  --raio:12px;
+  --sombra:0 6px 20px rgba(0,0,0,0.2);
+}
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Inter',sans-serif;}
+
+body{
+  min-height:100vh;
+  display:flex;
+  flex-direction:column;
+  background: linear-gradient(270deg,var(--azul),var(--roxo));
+  background-size:400% 400%;
+  animation:grad 15s ease infinite;
+  margin:0;
+}
+
+@keyframes grad{
+  0%{background-position:0% 50%;}
+  50%{background-position:100% 50%;}
+  100%{background-position:0% 50%;}
+}
+
+/* Container Externo */
+.container-externo{
+  top: 10px;
+  flex:1;
+  display:flex;
+  width:100%;
+  max-width:850px;
+  border-radius:var(--raio);
+  overflow:hidden;
+  box-shadow:var(--sombra);
+  background: rgba(255,255,255,0.05);
+  backdrop-filter:blur(8px);
+  padding:10px;
+  margin: 20px auto;
+  position: relative;
+}
+
+/* Seta Voltar */
+.botao-voltar{
+  position:absolute;
+  top:20px;
+  left:50px;
+  margin-bottom: 30px;
+  background: rgba(255,255,255,0.05);
+  backdrop-filter:blur(12px);
+  color: #fff;
+  border: none;
+  border-radius: var(--raio);
+  padding: 8px 14px;
+  font-weight: 600;
+  cursor: pointer;
+  margin-right: 15px;
+  margin-bottom: 30px;
+  font-size: 0.9rem;
+  box-shadow: var(--sombra);
+}
+
+.botao-voltar:hover {
+  opacity: 0.9;
+}
+
+/* Coluna do Formulário */
+.coluna-formulario{
+  flex:1;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  padding:20px;
+}
+
+/* Card Interno */
+.card-login{
+  width:100%;
+  max-width:350px;
+  margin-top: 55px;
+  background: rgba(255,255,255,0.05);
+  backdrop-filter:blur(12px);
+  border-radius:var(--raio);
+  box-shadow:var(--sombra);
+  padding:25px 20px;
+  color:var(--branco);
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+}
+
+/* Coluna da Imagem */
+.coluna-imagem{
+  flex:1;
+  background:url('imgs/login.png') center/cover no-repeat;
+  min-width:250px;
+  border-radius:var(--raio);
+}
+
+/* Logo e Título */
+.logo{
+  margin-bottom:15px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+}
+.logo img{width:50px;border-radius:8px;margin-bottom:6px;}
+.card-login h1{text-align:center;font-family:'Playfair Display',serif;font-weight:600;font-size:1.8rem;margin-bottom:6px;}
+.card-login p{text-align:center;margin-bottom:22px;font-weight:300;font-size:0.95rem;color:#E0E0E0;}
+
+/* Campos */
+.campo-entrada{
+  width:100%;
+  margin-bottom:16px;
+  display:flex;
+  align-items:center;
+  position:relative;
+}
+.campo-entrada label{display:block;margin-bottom:5px;font-weight:500;font-size:0.9rem;color:#E0E0E0;}
+.campo-entrada input{
+  width:100%;
+  padding:10px 35px 10px 12px;
+  border-radius:var(--raio);
+  border:1px solid rgba(255,255,255,0.3);
+  background:rgba(255,255,255,0.05);
+  color:#fff;
+  font-size:0.95rem;
+  outline:none;
+}
+.campo-entrada input:focus{border:1px solid var(--roxo);box-shadow:0 0 10px rgba(168,85,247,0.5);}
+.campo-entrada input::placeholder{color: rgba(255,255,255,0.7);}
+.campo-entrada .icone{
+  position:absolute;
+  right:10px;
+  top:50%;
+  transform:translateY(-50%);
+  color:#fff;
+  font-size:1.4rem;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+
+/* Botões */
+.botao-entrar, .botao-google{
+  width:100%;
+  padding:10px 0;
+  font-weight:500;
+  font-size:0.95rem;
+  border-radius:var(--raio);
+  cursor:pointer;
+  margin-bottom:10px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  transition:all 0.25s;
+}
+.botao-entrar{background:linear-gradient(90deg,var(--roxo),var(--roxo-escuro));border:none;color:var(--branco);}
+.botao-entrar:hover{background:linear-gradient(90deg,var(--roxo-escuro),var(--roxo));transform:translateY(-1px);box-shadow:0 4px 12px rgba(0,0,0,0.3);}
+.botao-google{background:rgba(255,255,255,0.1);border:1px solid rgba(255,255,255,0.3);color:var(--branco);gap:8px;}
+.botao-google:hover{background:rgba(255,255,255,0.15);transform:translateY(-1px);}
+.botao-google img{width:18px;height:18px;}
+
+/* Divisor */
+.divisor{
+  width:100%;
+  margin:18px 0;
+  text-align:center;
+  font-size:0.85rem;
+  color:rgba(255,255,255,0.7);
+  position:relative;
+}
+.divisor::before,.divisor::after{
+  content:'';
+  height:1px;
+  width:40%;
+  background:rgba(255,255,255,0.3);
+  position:absolute;
+  top:50%;
+}
+.divisor::before{left:0;}
+.divisor::after{right:0;}
+
+/* Criar Conta */
+.criar-conta{margin-top:14px;font-size:0.9rem;color:rgba(255,255,255,0.7);cursor:pointer;transition:color 0.2s;}
+.criar-conta:hover{color:var(--roxo-escuro);}
+
+/* Footer */
+footer {
+  padding:18px 15px; 
+  color:#FFFFFF;
+  text-align:center;
+  font-size:14px;
+}
+
+footer .footer-top {
+  margin-bottom:12px;
+  font-family:'Playfair Display', serif;
+  font-size:16px;
+}
+
+footer .footer-links {
+  display:grid;
+  grid-template-columns: repeat(3, 1fr);
+  max-width:650px;
+  margin:0 auto 12px auto;
+  gap:6px;
+}
+
+footer .footer-links a {
+  display:block;
+  color:#FFFFFF;
+  text-decoration:none;
+  margin:2px 0;
+  font-size:13px;
+}
+footer .footer-links a:hover { text-decoration:underline; }
+
+footer .footer-selos {
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:10px;
+  max-width:450px;
+  margin:0 auto 12px auto;
+}
+footer .footer-selos img {
+  width:50px;
+  margin:auto;
+  display:block;
+}
+footer .footer-selos img.maior {
+  width:90px;
+}
+footer .footer-bottom {
+  margin-top:6px;
+  font-size:12px;
+  color:#FFFFFF;
+}
+</style>
+</head>
+<body>
+
+<div class="container-externo">
+<span class="botao-voltar" onclick="location.href='index.html'">< &nbsp;Voltar</span>
+
+  <div class="coluna-formulario">
+    <div class="card-login">
+      <div class="logo">
+        <img src="imgs/logobranca.png" alt="Logo Portal Luth">
+        <h1>Portal Luth</h1>
+      </div>
+      <p>Entre na sua conta para continuar</p>
+
+      <div class="campo-entrada">
+        <label for="email"></label>
+        <input type="email" id="email" placeholder="Digite seu e-mail">
+        <span class="icone material-icons">email</span>
+      </div>
+
+      <div class="campo-entrada">
+        <label for="senha"></label>
+        <input type="password" id="senha" placeholder="Digite sua senha">
+        <span class="icone material-icons">lock</span>
+      </div>
+
+      <button class="botao-entrar">Entrar</button>
+
+      <div class="divisor">ou</div>
+
+      <button class="botao-google">
+        <img src="https://img.icons8.com/color/48/000000/google-logo.png" alt="Google">
+        Entrar com Google
+      </button>
+
+      <div class="criar-conta" onclick="location.href='criarconta.html'">Criar Conta Luth</div>
+    </div>
+  </div>
+
+  <div class="coluna-imagem"></div>
+</div>
+
+<footer>
+  <div class="footer-top">
+    <div>Portal Luth</div>
+    <small style="font-family:'Inter'">Help Desk Colaborativo</small>
+  </div>
+
+  <div class="footer-links">
+    <div>
+      <a href="#">Suporte</a>
+      <a href="#">Perguntas Frequentes</a>
+    </div>
+    <div>
+      <a href="#">SAC</a>
+      <a href="#">Contato</a>
+    </div>
+    <div>
+      <a href="#">Termos</a>
+      <a href="#">Privacidade</a>
+    </div>
+  </div>
+
+  <div class="footer-selos">
+    <img src="imgs/ssl.png" alt="Selo 1" class="maior">
+    <img src="imgs/visa.png" alt="Selo 2">
+    <img src="imgs/reclameaqui.png" alt="Selo 3" class="maior">
+    <img src="imgs/procon.png" alt="Selo 4">
+  </div>
+
+  <div class="footer-bottom">
+    Ⓒ 2025 Portal Luth — Todos os direitos reservados
+  </div>
+</footer>
+
+</body>
+</html>

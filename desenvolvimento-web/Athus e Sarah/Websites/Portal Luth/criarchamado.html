@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="imgs/favicon.ico" type="image/icon-x">
+<title>Criar Chamado — Portal Luth</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=Playfair+Display:wght@600&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --azul:#6DAEDB;
+  --azul-escuro:#4E9BCC;
+  --roxo:#A855F7;
+  --roxo-escuro:#9333EA;
+  --tinta:#0F172A;
+  --suave:#6B7280;
+  --cartao:#ffffff;
+  --cinza-claro:#F3F4F6;
+  --raio:14px;
+  --sombra:0 6px 20px rgba(15,23,42,.06);
+}
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Inter',sans-serif;}
+
+body{
+  background: url('imgs/fundo.png') no-repeat center center fixed;
+  background-size: cover;
+  color: var(--tinta);
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+.container{
+  max-width:900px;
+  margin:30px auto;
+  padding:25px;
+  background:rgba(255,255,255, 0.5);
+  border-radius:var(--raio);
+  box-shadow:var(--sombra);
+  text-align:left;
+  position:relative;
+}
+
+/* Seta Voltar */
+.botao-voltar {
+  background:linear-gradient(90deg,var(--azul),var(--azul-escuro));
+  color: #fff;
+  border: none;
+  border-radius: var(--raio);
+  padding: 8px 14px;
+  font-weight: 600;
+  cursor: pointer;
+  margin-right: 15px;
+  margin-bottom: 30px;
+  font-size: 0.9rem;
+  box-shadow: var(--sombra);
+}
+
+.botao-voltar:hover {
+  opacity: 0.9;
+}
+
+/* Header */
+.cabecalho-topo{
+  display:flex;
+  align-items:center;
+  gap:15px;
+  margin-bottom:15px;
+}
+.logo-topo{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  margin-top: 30px;
+}
+.logo-topo img{
+  width:50px;
+}
+.logo-topo div span{
+  font-family:'Playfair Display', serif;
+  font-weight:700;
+  font-size:1.5rem;
+}
+.logo-topo div small{
+  font-size:0.9rem;
+  color:var(--suave);
+}
+.card-disclaimer{
+  background: var(--cartao);
+  border-radius: var(--raio);
+  padding: 10px 15px;
+  box-shadow: var(--sombra);
+  margin-left:auto;
+  margin-top: 30px;
+  width: 420px;
+  text-align:left;
+  font-size:0.75rem;
+  color:var(--suave);
+}
+
+/* Formulário */
+form{display:flex;flex-direction:column;gap:14px;}
+label{font-weight:600;margin-bottom:4px;display:block;color:var(--tinta);}
+input, textarea, select{
+  padding:10px 12px;border-radius:var(--raio);
+  border:1px solid #ddd;
+  background:var(--cinza-claro);
+  color:var(--tinta);font-size:0.95rem;outline:none;width:100%;
+}
+textarea{resize:none;height:90px;}
+select option{background:var(--cartao);color:var(--tinta);}
+.dupla,.dupla-endereco{display:flex;gap:10px;}
+.dupla input,.dupla select,.dupla-endereco input{flex:1;}
+
+/* Blocos Especiais */
+.problema,.servico{display:flex;gap:12px;flex-wrap:wrap;}
+.problema input[type="radio"],.servico input[type="radio"]{display:none;}
+.problema label,.servico label{
+  flex:1;
+  padding:10px;
+  border-radius:var(--raio);
+  border:1px solid #ddd;
+  background:var(--cinza-claro);
+  text-align:center;
+  cursor:pointer;
+}
+.problema input[type="radio"]:checked+label{
+    background:linear-gradient(90deg,var(--roxo),var(--roxo-escuro));
+  color:#fff;
+  border:none;
+}
+.servico input[type="radio"]:checked+label{
+  background:linear-gradient(90deg,var(--azul),var(--azul-escuro));
+  color:#fff;
+  border:none;
+}
+
+.pagamento-card{
+  background:#fafafa;
+  padding:15px;
+  border-radius:var(--raio);
+  border:1px solid #ddd;
+  display:flex;
+  gap:12px;
+}
+.pagamento-card input[type="radio"]{display:none;}
+.pagamento-card label{
+  flex:1;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:6px;
+  padding:10px;
+  border-radius:var(--raio);
+  border:1px solid #ddd;
+  cursor:pointer;
+  background:var(--cinza-claro);
+}
+.pagamento-card input[type="radio"]:checked+label{
+  background-color: rgb(216, 215, 217);
+  border:none;
+}
+
+button{
+  padding:12px 0;
+  border:none;
+  border-radius:var(--raio);
+  background:linear-gradient(90deg,var(--roxo),var(--roxo-escuro));
+  color:#fff;
+  cursor:pointer;
+  font-weight:600;
+  font-size:1rem;
+  margin-top:10px;
+}
+button:hover{opacity:.9;}
+
+/* Footer */
+footer {
+  margin-top:30px;
+  padding:18px 15px; 
+  color:#0F172A;
+  text-align:center;
+  font-size:14px;
+}
+
+footer .footer-top {
+  margin-bottom:12px;
+  font-family:'Playfair Display', serif;
+  font-size:16px;
+}
+
+footer .footer-links {
+  display:grid;
+  grid-template-columns: repeat(3, 1fr);
+  max-width:650px;
+  margin:0 auto 12px auto;
+  gap:6px;
+}
+
+footer .footer-links a {
+  display:block;
+  color:#0F172A;
+  text-decoration:none;
+  margin:2px 0;
+  font-size:13px;
+}
+footer .footer-links a:hover { text-decoration:underline; }
+
+footer .footer-selos {
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:10px;
+  max-width:450px;
+  margin:0 auto 12px auto;
+}
+footer .footer-selos img {
+  width:45px;
+  margin:auto;
+  display:block;
+}
+footer .footer-selos img {
+  width: 50px; /* VISA e PROCON */;
+}
+
+footer .footer-selos img.maior {
+  width: 90px; /* SSL e ReclameAqui */
+}
+
+footer .footer-bottom {
+  margin-top:6px;
+  font-size:12px;
+  color:#374151;
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+  <span class="botao-voltar" onclick="location.href='index.html'">< &nbsp;Voltar</span>
+
+  <div class="cabecalho-topo">
+    <div class="logo-topo">
+      <img src="imgs/logopreta.png" alt="Logo Portal Luth">
+      <div style="display:flex; flex-direction:column; justify-content:center; line-height:1.1em; gap:5px;">
+        <span style="font-family:'Playfair Display', serif; font-weight:700; font-size:1.5rem; color:var(--tinta);">Portal Luth</span>
+        <small style="font-weight:400; font-size:0.9rem; color:var(--suave); line-height:1; margin-top:-2px; display:block;">Help Desk Social</small>
+      </div>
+    </div>
+    <div class="card-disclaimer">
+      Crie seu chamado aqui.<br>
+      Lembre-se: forneça informações precisas para agilizar o suporte.
+    </div>
+  </div>
+
+  <form>
+    <div class="dupla">
+      <div>
+        <label for="nome">Nome Completo</label>
+        <input type="text" id="nome" placeholder="Seu nome..." style="width:420px">
+      </div>
+      <div style="position: relative; width:420px;">
+        <label for="email">E-mail</label>
+        <input type="email" id="email" placeholder="seuemail@gmail.com" style="width:100%;">
+        <img src="imgs/cadeadoroxo.png" alt="Segurança" style="position:absolute; right:15px; bottom:-300px; width:280px; pointer-events:none;">
+      </div>
+    </div>
+
+    <div class="dupla">
+      <div>
+        <label for="cpf">CPF</label>
+        <input type="text" id="cpf" placeholder="000.000.000-00">
+      </div>
+      <div>
+        <label for="telefone">Telefone</label>
+        <input type="tel" id="telefone" value="+55 " placeholder="+55 (__) 9 ____ ____">
+      </div>
+    </div>
+
+    <div class="dupla-endereco">
+      <div>
+        <label for="endereco">Endereço</label>
+        <input type="text" id="endereco" placeholder="Rua, número, bairro...">
+      </div>
+      <div>
+        <label for="complemento">Complemento</label>
+        <input type="text" id="complemento" placeholder="Apartamento, bloco...">
+      </div>
+    </div>
+
+    <div class="dupla">
+      <div>
+        <label for="uf">UF</label>
+        <select id="uf">
+          <option>AC</option><option>AL</option><option>AP</option><option>AM</option><option>BA</option><option>CE</option><option>DF</option>
+          <option>ES</option><option>MA</option><option>MT</option><option>MS</option><option>MG</option><option>PA</option><option>PB</option>
+          <option>PR</option><option>PE</option><option>RJ</option><option>RN</option><option>RS</option><option>RO</option>
+          <option>RR</option><option>SC</option><option>SP</option><option>SE</option><option>TO</option>
+        </select>
+      </div>
+      <div>
+        <label for="cidade">Cidade</label>
+        <input type="text" id="cidade" placeholder="Sua cidade..." style="width:422px">
+      </div>
+    </div>
+
+    <label>Selecione o problema</label>
+    <div class="problema">
+      <input type="radio" name="problema" id="software" checked>
+      <label for="software">Problema de Software</label>
+      <input type="radio" name="problema" id="hardware">
+      <label for="hardware">Problema de Hardware</label>
+      <input type="radio" name="problema" id="internet">
+      <label for="internet">Internet/Rede</label>
+      <input type="radio" name="problema" id="suporte">
+      <label for="suporte">Suporte Técnico Geral</label>
+    </div>
+
+    <label for="descricao">Descrição do problema</label>
+    <textarea id="descricao" placeholder="Tive um problema em..."></textarea>
+
+    <label>Tipo de Serviço</label>
+    <div class="servico">
+      <input type="radio" name="servico" id="normal" checked>
+      <label for="normal">Econômico</label>
+      <input type="radio" name="servico" id="premium">
+      <label for="premium">Premium</label>
+    </div>
+
+    <label>Forma de Pagamento</label>
+    <div class="pagamento-card">
+      <input type="radio" id="cartao" name="pagamento">
+      <label for="cartao"><img src="imgs/cartao.png" width="22"> Cartão</label>
+      <input type="radio" id="pix" name="pagamento">
+      <label for="pix"><img src="imgs/pix.png" width="22"> PIX</label>
+      <input type="radio" id="presencial" name="pagamento">
+      <label for="presencial"><img src="imgs/dinheiro.png" width="22">Pagar Presencialmente</label>
+    </div>
+
+    <button type="submit">Enviar Chamado</button>
+  </form>
+  
+</div>
+<footer>
+  <div class="footer-top">
+    <div>Portal Luth</div>
+    <small style="font-family:'Inter'">Help Desk Colaborativo</small>
+  </div>
+
+  <div class="footer-links">
+    <div>
+      <a href="#">Suporte</a>
+      <a href="#">Perguntas Frequentes</a>
+    </div>
+    <div>
+      <a href="#">SAC</a>
+      <a href="#">Contato</a>
+    </div>
+    <div>
+      <a href="#">Termos</a>
+      <a href="#">Privacidade</a>
+    </div>
+  </div>
+
+  <div class="footer-selos">
+    <img src="imgs/ssl.png" alt="Selo 1" class="maior">
+    <img src="imgs/visa.png" alt="Selo 2">
+    <img src="imgs/reclameaqui.png" alt="Selo 3" class="maior">
+    <img src="imgs/procon.png" alt="Selo 4">
+  </div>
+
+  <div class="footer-bottom">
+    Ⓒ 2025 Portal Luth — Todos os direitos reservados
+  </div>
+</footer>
+
+</body>
+</html>
