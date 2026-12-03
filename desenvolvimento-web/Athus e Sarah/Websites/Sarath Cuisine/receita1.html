@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Risoto de Cogumelos - Sarath Cuisine</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Open+Sans:wght@300;400&display=swap"
+        rel="stylesheet">
+    <link rel="icon" href="img/favicon.png" type="image/png">
+
+    <style>
+        :root {
+            --cor-principal: #c5a880;
+            --cor-escura: #1f1f1f;
+            --cor-clara: #faf8f5;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Open Sans', sans-serif;
+            background: var(--cor-clara);
+            color: var(--cor-escura);
+        }
+
+        /* HEADER */
+        header {
+            background: white;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 80px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            color: var(--cor-principal);
+            letter-spacing: 2px;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: var(--cor-escura);
+            margin-left: 30px;
+            font-weight: 500;
+            transition: .3s;
+        }
+
+        nav a:hover {
+            color: var(--cor-principal);
+        }
+
+        /* BOTÃO LOGIN */
+        .btn-login {
+            background-color: var(--cor-escura);
+            color: white;
+            padding: 10px 20px;
+            margin-left: 30px;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 15px;
+            text-decoration: none;
+            transition: .3s;
+        }
+
+        .btn-login:hover {
+            color: #faf8f5;
+            background-color: var(--cor-principal);
+            transform: scale(1.05);
+        }
+
+
+        /* BANNER */
+        .banner {
+            width: 100%;
+            height: 400px;
+            background: url('img/risoto.png') center/cover;
+            border-bottom: 4px solid var(--cor-principal);
+        }
+
+        /* Conteúdo */
+        .container {
+            padding: 50px 80px;
+            max-width: 900px;
+            margin: auto;
+        }
+
+        h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.8rem;
+            color: var(--cor-principal);
+            margin-bottom: 10px;
+        }
+
+        .descricao {
+            font-size: 1.1rem;
+            color: #555;
+            margin-bottom: 25px;
+        }
+
+        h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            margin-top: 40px;
+            margin-bottom: 15px;
+            color: var(--cor-principal);
+        }
+
+        ul {
+            margin-left: 20px;
+            line-height: 1.8;
+        }
+
+        .modo-preparo p {
+            margin-bottom: 15px;
+        }
+
+        /* Comentários */
+        .comentarios {
+            margin-top: 40px;
+        }
+
+        .comentario {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+            margin-bottom: 25px;
+            display: flex;
+            gap: 20px;
+        }
+
+        .comentario img {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+
+        .user-info {
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+
+        .data {
+            font-size: .8rem;
+            color: #777;
+            margin-bottom: 5px;
+        }
+
+        .estrelas {
+            color: #d1a95b;
+            margin-bottom: 8px;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            background: var(--cor-escura);
+            color: white;
+            padding: 40px 20px;
+            margin-top: 60px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <a href="index.html" style="text-decoration: none;">
+            <div class="logo">Sarath Cuisine</div>
+        </a>
+        <nav>
+            <a href="index.html">Início</a>
+            <a href="receitas.html">Receitas</a>
+            <a href="#">Produtos</a>
+            <a href="#">Avaliações</a>
+            <a href="#contato">Contato</a>
+            <a href="#" class="btn-login">Log-in</a>
+        </nav>
+    </header>
+
+    <div class="banner"></div>
+
+    <div class="container">
+
+        <h1>Risoto de Cogumelos Cremoso</h1>
+        <p class="descricao">
+            Um risoto clássico, cremoso e cheio de sabor, perfeito para um jantar especial.
+            Com cogumelos frescos e toque de vinho branco, é uma experiência única!
+        </p>
+
+        <h2>Ingredientes</h2>
+        <ul>
+            <li>2 xícaras de arroz arbóreo</li>
+            <li>300g de cogumelos (shiitake, champignon ou mix)</li>
+            <li>1 cebola picada</li>
+            <li>2 dentes de alho</li>
+            <li>1/2 xícara de vinho branco seco</li>
+            <li>1 litro de caldo de legumes quente</li>
+            <li>2 colheres de manteiga</li>
+            <li>1/2 xícara de queijo parmesão ralado</li>
+            <li>Azeite, sal e pimenta-do-reino a gosto</li>
+        </ul>
+
+        <h2>Modo de Preparo</h2>
+        <div class="modo-preparo">
+            <p>1. Refogue a cebola e o alho no azeite.</p>
+            <p>2. Acrescente os cogumelos e salteie até dourarem.</p>
+            <p>3. Adicione o arroz e mexa por 2 minutos.</p>
+            <p>4. Coloque o vinho e mexa até evaporar.</p>
+            <p>5. Vá adicionando caldo quente aos poucos, mexendo sem parar.</p>
+            <p>6. Quando o arroz estiver al dente, adicione a manteiga e o parmesão.</p>
+            <p>7. Misture bem, ajuste o sal e sirva imediatamente.</p>
+        </div>
+
+        <h2>Comentários</h2>
+        <div class="comentarios">
+
+            <div class="comentario">
+                <img src="img/camila.jpg">
+                <div>
+                    <div class="user-info">Gameila Loures</div>
+                    <div class="data">21/10/2025</div>
+                    <div class="estrelas">★★★★★</div>
+                    Ficou perfeito! Cremoso do jeito que eu amo. Fiz com shiitake e shiimeji 😍
+                </div>
+            </div>
+
+            <div class="comentario">
+                <img src="img/Afonsinha.jpeg">
+                <div>
+                    <div class="user-info">Afonsa Nunes</div>
+                    <div class="data">10/10/2025</div>
+                    <div class="estrelas">★★★★☆</div>
+                    Maravilhoso! Só coloquei um pouco mais de queijo kkk ficou top.
+                </div>
+            </div>
+
+            <div class="comentario">
+                <img src="img/val.webp">
+                <div>
+                    <div class="user-info">Val Almeida</div>
+                    <div class="data">02/10/2025</div>
+                    <div class="estrelas">★★★★★</div>
+                    Receita super fácil e deliciosa! Meu namorado amou 💕
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+
+    <footer>
+        © 2025 Sarath Cuisine — Todos os direitos reservados.
+    </footer>
+
+</body>
+
+</html>
