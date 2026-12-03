@@ -1,0 +1,775 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MovimentaMais - Exercícios</title>
+
+    <link rel="shortcut icon" href="imgs/favicon.ico" />
+    <link rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&family=Lora:wght@400;700&display=swap">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        :root {
+            --cor-1: rgb(227, 141, 129);
+            --cor-2: rgb(234, 170, 161);
+            --cor-3: rgb(241, 198, 192);
+            --cor-4: rgb(248, 227, 224);
+            --cor-5: rgb(255, 255, 255);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Lora', serif;
+            background-color: var(--cor-4);
+            color: #222;
+            overflow-x: hidden;
+        }
+
+        /* Botoes Fixos Esquerda/Assistente */
+        .icone-fixo {
+            position: fixed;
+            bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            z-index: 1200;
+        }
+
+        .assistente-container {
+            right: 20px;
+            flex-direction: row-reverse;
+            gap: 10px;
+            cursor: pointer;
+        }
+
+        .assistente-container img {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            object-fit: cover;
+            cursor: default;
+        }
+
+        .assistente-msg {
+            position: relative;
+            color: var(--cor-5);
+            padding: 10px 15px;
+            border-radius: 12px;
+            font-weight: 600;
+            font-family: Montserrat;
+            font-size: 15px;
+            max-width: 400px;
+            text-align: center;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+            overflow: hidden;
+            z-index: 1;
+            background: linear-gradient(135deg, var(--cor-2), var(--cor-2), var(--cor-3));
+            transition: transform 0.4s ease-in-out;
+        }
+
+        .assistente-msg::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, #dc36fc, #84cefa, #8394f9);
+            opacity: 0;
+            transition: opacity 0.8s ease-in-out;
+            border-radius: 12px;
+            z-index: -1;
+        }
+
+        .assistente-msg:hover::before {
+            opacity: 1;
+        }
+
+        .esquerda-fixo {
+            left: 20px;
+            flex-direction: column;
+        }
+
+        .esquerda-fixo a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            margin-bottom: 10px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+            text-decoration: none;
+            background: linear-gradient(90deg, var(--cor-2), var(--cor-3));
+            color: var(--cor-5);
+            font-size: 24px;
+        }
+
+        .esquerda-fixo img {
+            width: 30px;
+            height: 30px;
+        }
+
+        /* Caixa de Texto */
+        .caixa-de-texto {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            height: 35px;
+            background: linear-gradient(90deg, var(--cor-2), var(--cor-2), var(--cor-3));
+            color: var(--cor-5);
+            font-size: 0.9rem;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1100;
+            text-align: center;
+            border-bottom: 0.5px solid white;
+        }
+
+        .caixa-de-texto h1 {
+            font-size: 0.95rem;
+            font-weight: 700;
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        /* Header */
+        header {
+            position: fixed;
+            top: 35px;
+            left: 0;
+            width: 100%;
+            background: var(--cor-1);
+            padding: 10px 30px;
+            display: flex;
+            flex-direction: column;
+            z-index: 1000;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+        }
+
+        header .top-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+
+        .menu-pesquisa {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 20px;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #fff;
+            font-weight: 600;
+            padding: 6px 12px;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+        }
+
+        nav a:hover,
+        nav a:focus {
+            background: var(--cor-2);
+        }
+
+        .header-interacao {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .header-interacao button {
+            background: rgba(255, 255, 255, 0.2);
+            color: #fff;
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 700;
+            transition: all 0.3s;
+        }
+
+        .header-interacao button:hover {
+            background: var(--cor-2);
+        }
+
+        .header-interacao form {
+            display: flex;
+            align-items: center;
+        }
+
+        .header-interacao input {
+            padding: 6px 10px;
+            border-radius: 8px 0 0 8px;
+            border: none;
+            outline: none;
+        }
+
+        .header-interacao button.search-btn {
+            border-radius: 0 8px 8px 0;
+            padding: 6px 10px;
+            background: var(--cor-2);
+            border: none;
+            color: #fff;
+            cursor: pointer;
+        }
+
+        .header-interacao button.search-btn:hover {
+            background: var(--cor-3);
+        }
+
+        .acessibilidade-container {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .acessa-manual-titulo {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: #fff;
+        }
+
+        .acessibilidade {
+            display: flex;
+            gap: 10px;
+        }
+
+        .acessibilidade button {
+            border: none;
+            background: rgba(255, 255, 255, 0.2);
+            color: #fff;
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 700;
+            transition: all 0.3s;
+        }
+
+        .acessibilidade button:hover {
+            background: var(--cor-2);
+        }
+
+        header h1 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1.8rem;
+            color: #fff;
+            text-align: center;
+        }
+
+        main {
+            max-width: 1200px;
+            margin: 160px auto 40px auto;
+            padding: 0 20px;
+        }
+
+        main h2 {
+            text-align: center;
+            font-size: 2.5rem;
+            color: #333;
+            margin-bottom: 10px;
+        }
+
+        main p {
+            text-align: center;
+            font-size: 1.1rem;
+            max-width: 800px;
+            margin: 0 auto 40px auto;
+            color: #555;
+        }
+
+        /* Seção de categorias de ícones */
+        .categorias-container {
+            display: flex;
+            justify-content: center;
+            gap: 60px;
+            margin-bottom: 40px;
+            flex-wrap: wrap;
+        }
+
+        /* Categorias */
+        .categoria {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .categoria h3 {
+            font-family: 'Montserrat', sans-serif;
+            color: var(--cor-1);
+            font-weight: 700;
+            font-size: 1.2rem;
+        }
+
+        .icones-container {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+            justify-content: center;
+            max-width: 320px;
+        }
+
+        /* Exercícios */
+        .botao-exercicio {
+            background: var(--cor-3);
+            border-radius: 12px;
+            width: 55px;
+            height: 55px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+            color: var(--cor-1);
+            font-size: 24px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.15);
+            border: none;
+        }
+
+        .botao-exercicio:hover,
+        .botao-exercicio:focus {
+            background: var(--cor-5);
+            outline: none;
+        }
+
+        /* Alimentos */
+        .botao-alimento {
+            background: var(--cor-3);
+            border-radius: 12px;
+            width: 55px;
+            height: 55px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+            color: var(--cor-1);
+            font-size: 24px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.15);
+        }
+
+        .botao-alimento:hover,
+        .botao-alimento:focus {
+            background: var(--cor-5);
+            outline: none;
+        }
+
+        .secao {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 25px;
+            margin-bottom: 20px;
+        }
+
+        .cartao {
+            background: var(--cor-5);
+            border-radius: 15px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+            overflow: hidden;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .cartao:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .cartao img {
+            width: 90%;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 15px 15px 0 0;
+            margin: 0;
+            margin-left: 1px;
+            border-radius: 15px;
+            margin-bottom: 15px;
+            margin-top: 20px;
+            transition: transform 0.3s ease;
+        }
+
+        .cartao img:last-child {
+            margin-top: 5px;
+            height: 180px;
+        }
+
+        .cartao-conteudo {
+            padding: 15px;
+            text-align: left;
+        }
+
+        .cartao-conteudo h3 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1.4rem;
+            margin-bottom: 8px;
+            color: var(--cor-1);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .cartao-conteudo p {
+            color: #555;
+            font-size: 0.95rem;
+            line-height: 1.4;
+            margin-bottom: 5px;
+            text-align: left;
+            font-family: 'Montserrat';
+        }
+
+        /* Card Interno */
+        .card-interno {
+            background: var(--cor-4);
+            border: 1px solid var(--cor-3);
+            border-radius: 10px;
+            padding: 10px;
+            margin-top: 10px;
+            font-size: 0.9rem;
+            min-height: 100px;
+            color: #444;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+            display: block;
+            flex-direction: column;
+            justify-content: space-between;
+            text-align: left;
+        }
+
+        .ver-mais {
+            display: block;
+            margin: 15px auto 0 auto;
+            background: var(--cor-2);
+            color: var(--cor-5);
+            border: none;
+            border-radius: 12px;
+            padding: 10px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 15px;
+            text-align: center;
+            margin-left: 510px;
+            width: fit-content;
+            min-width: 150px;
+        }
+
+        .ver-mais:hover {
+            background: var(--cor-1);
+        }
+
+        .footer {
+            background-color: var(--cor-1);
+            color: #f1f1f1;
+            padding: 40px 20px 20px 20px;
+        }
+
+        .footer-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            max-width: 1200px;
+            margin: auto;
+        }
+
+        .footer-section {
+            margin-bottom: 20px;
+        }
+
+        .footer-section h3 {
+            color: var(--cor-6);
+            margin-bottom: 10px;
+            font-size: 16px;
+        }
+
+        .footer-links ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .footer-links ul li {
+            margin-bottom: 8px;
+        }
+
+        .footer-links ul li a {
+            text-decoration: none;
+            color: #f1f1f1;
+            transition: color 0.3s;
+        }
+
+        .footer-links ul li a:hover {
+            color: #96544b;
+        }
+
+        .footer-selos {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin: 20px 0;
+        }
+
+        .footer-selos img {
+            width: 60px;
+            height: 60px;
+            object-fit: contain;
+        }
+
+        .footer-social {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin: 15px 0;
+        }
+
+        .footer-social a {
+            width: 40px;
+            height: 40px;
+            background-color: var(--cor-2);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: background 0.3s;
+            color: #fff;
+            text-decoration: none;
+            font-size: 18px;
+        }
+
+        .footer-social a:hover {
+            background-color: #96544b;
+        }
+
+        .footer-bottom {
+            border-top: 1px solid var(--cor-2);
+            padding-top: 15px;
+            text-align: center;
+            font-size: 14px;
+            color: #fff;
+        }
+
+        .footer-bottom img {
+            margin-top: 10px;
+            width: 80px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <a href="#conteudo" class="pular-link">Pular para o conteúdo</a>
+
+    <!-- Botões Fixo Esquerda/Assistente -->
+    <div class="icone-fixo assistente-container">
+        <div class="assistente-msg">Olá! Sou a Sarath, sua assistente IA.</div>
+        <img src="imgs/assistente.png" alt="Assistente IA">
+    </div>
+
+    <div class="icone-fixo esquerda-fixo">
+        <a href="#" title="Cookies">
+            <img src="https://img.icons8.com/ios-filled/ffffff/cookie.png" alt="Cookie">
+        </a>
+        <a href="#" title="Ajuda"><i class="fas fa-question"></i></a>
+    </div>
+
+    <!-- Header -->
+    <div class="caixa-de-texto">
+        <h1>Aproveite sem limites: todo o uso do nosso site é 100% gratuito.</h1>
+    </div>
+
+    <header>
+        <div class="top-bar">
+            <div class="menu-pesquisa">
+                <nav aria-label="Menu principal">
+                    <ul style="font-family:Montserrat;">
+                        <a href="index.html">INÍCIO</a>
+                        <a href="exercicios.html">EXERCÍCIOS</a>
+                        <a href="blog.html">BLOG</a>
+                    </ul>
+                </nav>
+                <div class="header-interacao">
+                    <form>
+                        <input type="text" placeholder="Procurar informações...">
+                        <button type="submit" class="search-btn"><i class="fas fa-magnifying-glass"></i></button>
+                    </form>
+                </div>
+            </div>
+            <div class="acessibilidade-container">
+                <span class="acessa-manual-titulo">MovimentaMais</span>
+                <div class="acessibilidade" aria-label="Botões de acessibilidade">
+                    <button>A+</button>
+                    <button>Contraste</button>
+                    <button>Guia por Áudio</button>
+                    <button>LIBRAS</button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main id="conteudo">
+        <h2>Exercícios Inclusivos</h2>
+        <p>Seção de exercícios para idosos e pessoas com deficiência, com instruções, imagens e benefícios.</p><br><br>
+
+        <!-- Categorias -->
+        <section class="categorias-container">
+            <div class="categoria">
+                <h3>Exercícios</h3>
+                <div class="icones-container">
+                    <button class="botao-exercicio" title="Geral"><i class="fa-solid fa-person"></i></button>
+                    <button class="botao-exercicio" title="Musculação"><i class="fa-solid fa-dumbbell"></i></button>
+                    <button class="botao-exercicio" title="Caminhada"><i class="fa-solid fa-shoe-prints"></i></button>
+                    <button class="botao-exercicio" title="Yoga"><i class="fa-solid fa-person-walking"></i></button>
+                </div>
+            </div>
+
+            <div class="categoria">
+                <h3>Alimentos</h3>
+                <div class="icones-container">
+                    <div class="botao-alimento" title="Frutas, Verduras e Tubérculos"><i
+                            class="fa-solid fa-apple-whole"></i></div>
+                    <div class="botao-alimento" title="Folhagens"><i class="fa-solid fa-leaf"></i></div>
+                    <div class="botao-alimento" title="Proteína"><i class="fa-solid fa-drumstick-bite"></i></div>
+                    <div class="botao-alimento" title="Carboidrato"><i class="fa-solid fa-bread-slice"></i></div>
+                </div>
+            </div>
+        </section>
+
+        <div class="secao">
+
+            <!-- Card 1 -->
+            <div class="cartao">
+                <img src="imgs/alongamento.png" alt="Alongamento sentado - parte 1">
+                <div class="cartao-conteudo">
+                    <h3><i class="fas fa-person"></i> Alongamento Sentado</h3>
+                    <div class="card-interno">
+                        <p><strong>Benefício:</strong> Melhora a flexibilidade.</p>
+                        <p><strong>Parte do corpo:</strong> Ombros e coluna</p>
+                        <p><strong>Como fazer:</strong> Sente-se, estique os braços e respire fundo.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 2 -->
+            <div class="cartao">
+                <img src="imgs/fortalecimento.png" alt="Fortalecimento braços - parte 1">
+                <div class="cartao-conteudo">
+                    <h3><i class="fas fa-dumbbell"></i> Fortalecimento Braços</h3>
+                    <div class="card-interno">
+                        <p><strong>Benefício:</strong> Fortalece braços e ombros.</p>
+                        <p><strong>Parte do corpo:</strong> Bíceps e antebraços</p>
+                        <p><strong>Como fazer:</strong> Use garrafas como peso, flexione os braços devagar.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 3 -->
+            <div class="cartao">
+                <img src="imgs/caminhada.png" alt="Caminhada leve - parte 1">
+                <div class="cartao-conteudo">
+                    <h3><i class="fas fa-shoe-prints"></i> Caminhada Leve</h3>
+                    <div class="card-interno">
+                        <p><strong>Benefício:</strong> Melhora circulação e resistência.</p>
+                        <p><strong>Parte do corpo:</strong> Pernas e coluna</p>
+                        <p><strong>Como fazer:</strong> Caminhe devagar mantendo postura ereta.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 4 -->
+            <div class="cartao">
+                <img src="imgs/abdominal.png" alt="Abdominais sentados - parte 1">
+                <div class="cartao-conteudo">
+                    <h3><i class="fas fa-dumbbell"></i> Abdominais Sentados</h3>
+                    <div class="card-interno">
+                        <p><strong>Benefício:</strong> Fortalece abdômen.</p>
+                        <p><strong>Parte do corpo:</strong> Abdômen e lombar</p>
+                        <p><strong>Como fazer:</strong> Incline o tronco levemente para frente contraindo o abdômen.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 5 -->
+            <div class="cartao">
+                <img src="imgs/elevacao.png" alt="Elevação pernas - parte 1">
+                <div class="cartao-conteudo">
+                    <h3><i class="fas fa-dumbbell"></i> Elevação de Pernas</h3>
+                    <div class="card-interno">
+                        <p><strong>Benefício:</strong> Fortalece pernas e circulação.</p>
+                        <p><strong>Parte do corpo:</strong> Coxas e panturrilhas</p>
+                        <p><strong>Como fazer:</strong> Levante uma perna de cada vez sentado, mantendo abdômen firme.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 6 -->
+            <div class="cartao">
+                <img src="imgs/lateral.png" alt="Alongamento lateral - parte 1">
+                <div class="cartao-conteudo">
+                    <h3><i class="fas fa-person"></i> Alongamento Lateral</h3>
+                    <div class="card-interno">
+                        <p><strong>Benefício:</strong> Aumenta mobilidade lateral do tronco.</p>
+                        <p><strong>Parte do corpo:</strong> Costas e braços</p>
+                        <p><strong>Como fazer:</strong> Levante um braço e incline o tronco para o lado, alternando.</p>
+                    </div>
+                </div>
+            </div>
+
+            <button class="ver-mais">Ver Mais</button>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer" style="font-family:Montserrat;">
+        <div class="footer-container">
+
+            <div class="footer-section footer-links">
+                <h3>Links Úteis</h3>
+                <ul>
+                    <li><a>Sobre Nós</a></li>
+                    <li>>Contato</a></li>
+                    <li><a>SAC</a></li>
+                    <li><a>Políticas de Privacidade</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-section footer-selos">
+                <img src="imgs/comodo.png" alt="Selo Comodo">
+                <img src="imgs/LGPD.png" alt="Selo LGPD">
+                <img src="imgs/acessibilidade1.png" alt="Selo Acessibilidade">
+            </div>
+
+            <div class="footer-section footer-social">
+                <a><i class="fa-brands fa-facebook"></i></a>
+                <a><i class="fa-brands fa-instagram"></i></a>
+                <a><i class="fa-brands fa-linkedin"></i></a>
+            </div>
+
+        </div>
+
+        <div class="footer-bottom">
+            <p>Fundado em 2025 | Brasil, Distrito Federal</p>
+            <p>Athus Maciel & Sarah Nascimento</p>
+            <p>© 2025 MovimentaMais. Todos os direitos reservados.</p>
+            <img src="imgs/logobranca.png" alt="Logo">
+        </div>
+    </footer>
+
+</body>
+
+</html>
