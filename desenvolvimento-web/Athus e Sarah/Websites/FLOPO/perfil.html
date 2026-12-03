@@ -1,0 +1,2084 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Meu perfil | FLOPO</title>
+
+    <link rel="icon" type="image/png" href="img/favicon.png">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/lipis/flag-icons@7.3.2/css/flag-icons.min.css">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --creme: #fff8ed;
+            --branco: #fffdf8;
+            --bege: #ead7ba;
+            --bege-claro: #f5e8d5;
+            --bordeaux: #6a2438;
+            --bordeaux-claro: #8a4054;
+            --bordeaux-escuro: #451724;
+            --verde: #667a54;
+            --marrom: #3d2b27;
+            --cinza: #8d7e75;
+        }
+
+        body {
+            min-height: 100vh;
+            font-family: Arial, Helvetica, sans-serif;
+            color: var(--marrom);
+            background: var(--creme);
+        }
+
+        button,
+        input {
+            font-family: inherit;
+        }
+
+        button {
+            cursor: pointer;
+        }
+
+        /* Faixa superior */
+        .top-bar {
+            width: 100%;
+            height: 36px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            z-index: 100;
+            background: var(--bordeaux-escuro);
+        }
+
+        .voltar-topo {
+            height: 27px;
+            padding: 0 11px;
+            position: absolute;
+            left: 28px;
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            border: 1px solid rgba(255,255,255,.15);
+            border-radius: 15px;
+            background: rgba(255,255,255,.08);
+            color: #fff;
+            text-decoration: none;
+            font-size: 9px;
+            font-weight: 700;
+            letter-spacing: .4px;
+            transition: .2s;
+        }
+
+        .voltar-topo i {
+            font-size: 8px;
+            transition: .2s;
+        }
+
+        .voltar-topo:hover {
+            background: rgba(255,255,255,.16);
+        }
+
+        .voltar-topo:hover i {
+            transform: translateX(-2px);
+        }
+
+        .sobre-link {
+            color: #fff;
+            text-decoration: none;
+            font-size: 11px;
+        }
+
+        .sobre-link:hover {
+            opacity: .75;
+        }
+
+        .menus-topo {
+            height: 100%;
+            position: absolute;
+            top: 0;
+            right: 28px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .menu-topo {
+            height: 100%;
+            position: relative;
+            display: flex;
+            align-items: center;
+        }
+
+        .menu-atual {
+            height: 27px;
+            padding: 0 11px;
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            border: 1px solid rgba(255,255,255,.15);
+            border-radius: 15px;
+            background: rgba(255,255,255,.08);
+            color: #fff;
+            font-size: 9px;
+            cursor: pointer;
+            transition: .2s;
+        }
+
+        .menu-atual:hover {
+            background: rgba(255,255,255,.16);
+        }
+
+        .seta {
+            font-size: 7px;
+            transition: .2s;
+        }
+
+        .menu-topo:hover .seta {
+            transform: rotate(180deg);
+        }
+
+        .lista-topo {
+            width: 225px;
+            padding: 7px;
+            display: none;
+            position: absolute;
+            top: 32px;
+            right: 0;
+            border: 1px solid #e4d5c0;
+            border-radius: 14px;
+            background: var(--branco);
+            box-shadow: 0 14px 35px rgba(57,34,31,.17);
+        }
+
+        .menu-topo:hover .lista-topo {
+            display: block;
+        }
+
+        .opcao-topo {
+            min-height: 40px;
+            padding: 0 10px;
+            display: flex;
+            align-items: center;
+            gap: 11px;
+            border-radius: 9px;
+            color: var(--marrom);
+            text-decoration: none;
+            font-size: 11px;
+            cursor: pointer;
+        }
+
+        .opcao-topo:hover {
+            background: var(--bege-claro);
+        }
+
+        .idioma-opcao.atual {
+            background: var(--bege-claro);
+            font-weight: 700;
+        }
+
+        .idioma-atual .fi {
+            width: 23px;
+            height: 15px;
+        }
+
+        .idioma-opcao .fi {
+            width: 26px;
+            height: 17px;
+        }
+
+        /* Acessibilidade */
+        .lista-acessibilidade {
+            width: 255px;
+        }
+
+        .opcao-acessibilidade {
+            position: relative;
+        }
+
+        .opcao-acessibilidade label {
+            width: 100%;
+            min-height: 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+        }
+
+        .acessibilidade-info {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .acessibilidade-info i {
+            width: 17px;
+            color: var(--bordeaux);
+            text-align: center;
+        }
+
+        .check-acessibilidade {
+            width: 15px;
+            height: 15px;
+            accent-color: var(--bordeaux);
+        }
+
+        .fonte-popup {
+            width: 215px;
+            padding: 14px;
+            display: none;
+            position: absolute;
+            top: -5px;
+            right: calc(100% + 8px);
+            border: 1px solid #e4d5c0;
+            border-radius: 12px;
+            background: var(--branco);
+            box-shadow: 0 14px 35px rgba(57,34,31,.17);
+        }
+
+        .fonte-item:hover .fonte-popup {
+            display: block;
+        }
+
+        .fonte-popup::before {
+            content: "";
+            width: 12px;
+            height: 100%;
+            position: absolute;
+            top: 0;
+            right: -12px;
+        }
+
+        .fonte-titulo {
+            margin-bottom: 10px;
+            font-size: 10px;
+            font-weight: 700;
+        }
+
+        .fonte-regulagem {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .fonte-regulagem input {
+            width: 125px;
+            accent-color: var(--bordeaux);
+        }
+
+        .fonte-regulagem span {
+            font-size: 10px;
+            font-weight: 700;
+        }
+
+        .fonte-valor {
+            margin-top: 7px;
+            color: #92867e;
+            text-align: center;
+            font-size: 8px;
+        }
+
+        /* Header logado */
+        .header {
+            min-height: 86px;
+            padding: 15px 30px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            z-index: 50;
+            background: rgba(255,248,237,.98);
+            border-bottom: 1px solid #e3d4bf;
+            box-shadow: 0 5px 20px rgba(58,35,31,.07);
+        }
+
+        .header-conteudo {
+            width: min(1180px,100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .usuario-header {
+            min-width: 205px;
+            padding-right: 5px;
+            display: flex;
+            justify-content: flex-end;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .foto-header {
+            width: 42px;
+            height: 42px;
+            flex: none;
+            overflow: hidden;
+            border: 2px solid #d8c3aa;
+            border-radius: 50%;
+            background: var(--bege-claro);
+            box-shadow: 0 4px 10px rgba(69,23,36,.09);
+        }
+
+        .foto-header img {
+            width: 100%;
+            height: 100%;
+            display: block;
+            object-fit: cover;
+        }
+
+        .usuario-header-texto {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+        }
+
+        .usuario-header small {
+            color: #97857b;
+            font-size: 8px;
+            font-weight: 700;
+            letter-spacing: .8px;
+        }
+
+        .usuario-header strong {
+            margin-top: 2px;
+            color: var(--bordeaux);
+            font-size: 14px;
+        }
+
+        .header-icone {
+            width: 43px;
+            height: 43px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border: 1px solid #ddcbb6;
+            border-radius: 14px;
+            background: var(--branco);
+            color: var(--bordeaux);
+            text-decoration: none;
+            font-size: 15px;
+            transition: .2s;
+        }
+
+        .header-icone:hover {
+            transform: translateY(-2px);
+            background: var(--bege-claro);
+        }
+
+        .header-icone.perfil {
+            border-color: var(--bordeaux);
+            background: var(--bordeaux);
+            color: #fff;
+        }
+
+        .header-separador {
+            width: 1px;
+            height: 33px;
+            margin: 0 2px;
+            background: #dfcfba;
+        }
+
+        .contador {
+            min-width: 95px;
+            height: 43px;
+            padding: 0 13px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 8px;
+            border: 1px solid #ddcbb6;
+            border-radius: 14px;
+            background: var(--branco);
+            font-size: 11px;
+            font-weight: 800;
+        }
+
+        .moedas i {
+            color: #c39238;
+        }
+
+        .diamantes i {
+            color: #6993a8;
+        }
+
+        /* Página */
+        .pagina {
+            min-height: 620px;
+            padding: 34px 20px 70px;
+            position: relative;
+            overflow: hidden;
+            background: url("img/banner_index.png") center / cover no-repeat;
+        }
+
+        .pagina::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(
+                90deg,
+                rgba(53,24,31,.55),
+                rgba(73,34,42,.25) 48%,
+                rgba(255,248,237,.12)
+            );
+        }
+
+        .pagina::after {
+            content: "";
+            height: 130px;
+            position: absolute;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(transparent,var(--creme));
+        }
+
+        .perfil-pagina {
+            width: min(920px,100%);
+            margin: auto;
+            position: relative;
+            z-index: 3;
+        }
+
+        /* Card principal */
+        .perfil-card {
+            padding: 16px;
+            display: grid;
+            grid-template-columns: 235px 1fr;
+            gap: 16px;
+            border-radius: 28px;
+            background: rgba(255,253,248,.96);
+            box-shadow: 0 25px 65px rgba(45,19,25,.25);
+            backdrop-filter: blur(12px);
+        }
+
+        /* Foto */
+        .cartao-foto {
+            padding: 24px 19px 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+            border-radius: 21px;
+            background:
+                radial-gradient(circle at top,rgba(255,255,255,.12),transparent 38%),
+                linear-gradient(155deg,var(--bordeaux-claro),var(--bordeaux-escuro));
+            color: #fff;
+        }
+
+        .cartao-foto::before {
+            content: "";
+            width: 115px;
+            height: 115px;
+            position: absolute;
+            top: -50px;
+            right: -45px;
+            border-radius: 50%;
+            background: rgba(255,255,255,.045);
+        }
+
+        .cartao-foto::after {
+            content: "";
+            width: 85px;
+            height: 85px;
+            position: absolute;
+            bottom: -35px;
+            left: -30px;
+            border-radius: 50%;
+            background: rgba(255,255,255,.04);
+        }
+
+        .foto-perfil {
+            width: 150px;
+            height: 150px;
+            position: relative;
+            z-index: 2;
+            overflow: hidden;
+            border: 4px solid rgba(255,255,255,.22);
+            border-radius: 50%;
+            background: var(--bege-claro);
+            box-shadow: 0 15px 30px rgba(39,13,20,.28);
+        }
+
+        .foto-perfil img {
+            width: 100%;
+            height: 100%;
+            display: block;
+            object-fit: cover;
+        }
+
+        .nome-foto {
+            margin-top: 15px;
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            font-size: 19px;
+        }
+
+        .jogador-tag {
+            margin-top: 4px;
+            position: relative;
+            z-index: 2;
+            color: #e6cbae;
+            font-size: 9px;
+            font-weight: 700;
+            letter-spacing: .9px;
+        }
+
+        .linha-foto {
+            width: 55px;
+            height: 1px;
+            margin: 14px 0;
+            position: relative;
+            z-index: 2;
+            background: rgba(255,255,255,.17);
+        }
+
+        .acoes-foto {
+            width: 100%;
+            display: grid;
+            gap: 7px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .acao-foto {
+            height: 38px;
+            padding: 0 11px;
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            border: 1px solid rgba(255,255,255,.13);
+            border-radius: 11px;
+            background: rgba(255,255,255,.07);
+            color: #fff;
+            font-size: 10px;
+            font-weight: 700;
+            transition: .2s;
+        }
+
+        .acao-foto i {
+            width: 18px;
+            color: #efd6b8;
+            text-align: center;
+        }
+
+        .acao-foto:hover {
+            padding-left: 14px;
+            background: rgba(255,255,255,.13);
+        }
+
+        .acao-foto:active {
+            transform: scale(.98);
+        }
+
+        .acao-foto.remover {
+            color: #f0c5ca;
+        }
+
+        /* Conteúdo */
+        .perfil-conteudo {
+            padding: 6px 7px 3px;
+        }
+
+        .perfil-topo {
+            padding: 4px 3px 14px;
+            border-bottom: 1px solid #ebdecd;
+        }
+
+        .perfil-topo small {
+            color: var(--verde);
+            font-size: 10px;
+            font-weight: 800;
+            letter-spacing: .8px;
+        }
+
+        .perfil-topo h2 {
+            margin-top: 4px;
+            color: var(--bordeaux);
+            font-size: 23px;
+        }
+
+        .perfil-topo p {
+            margin-top: 4px;
+            color: var(--cinza);
+            font-size: 12px;
+        }
+
+        /* Usuário */
+        .usuario-card {
+            margin-top: 14px;
+            padding: 13px 14px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 14px;
+            border: 1px solid #eadbc8;
+            border-radius: 16px;
+            background: linear-gradient(135deg,#fffdf9,#fbf4e9);
+        }
+
+        .usuario-info {
+            min-width: 0;
+            flex: 1;
+            display: flex;
+            align-items: center;
+            gap: 11px;
+        }
+
+        .mini-icone {
+            width: 40px;
+            height: 40px;
+            flex: none;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border-radius: 13px;
+            background: #f3e5d2;
+            color: var(--bordeaux);
+            font-size: 14px;
+        }
+
+        .usuario-texto small {
+            display: block;
+            margin-bottom: 3px;
+            color: #9a897e;
+            font-size: 10px;
+            font-weight: 700;
+        }
+
+        .usuario-texto strong {
+            display: block;
+            color: var(--marrom);
+            font-size: 16px;
+        }
+
+        .editar-usuario {
+            width: 37px;
+            height: 37px;
+            flex: none;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border: 1px solid #dcc8b2;
+            border-radius: 11px;
+            background: #fff;
+            color: var(--bordeaux);
+            transition: .2s;
+        }
+
+        .editar-usuario:hover {
+            border-color: var(--bordeaux);
+            background: #f8ebea;
+        }
+
+        .edicao-usuario {
+            width: 100%;
+            display: none;
+            align-items: center;
+            gap: 7px;
+        }
+
+        .edicao-usuario.ativo {
+            display: flex;
+        }
+
+        .edicao-usuario input {
+            width: 100%;
+            max-width: 260px;
+            height: 39px;
+            padding: 0 12px;
+            border: 1px solid #d9c5af;
+            border-radius: 11px;
+            outline: none;
+            background: #fff;
+            color: var(--marrom);
+            font-size: 13px;
+        }
+
+        .edicao-usuario input:focus {
+            border-color: var(--bordeaux);
+        }
+
+        .confirmar-user {
+            width: 39px;
+            height: 39px;
+            flex: none;
+            border: 0;
+            border-radius: 11px;
+            background: var(--bordeaux);
+            color: #fff;
+        }
+
+        /* Informações */
+        .informacoes {
+            margin-top: 11px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+
+        .info-card {
+            min-height: 88px;
+            padding: 14px;
+            position: relative;
+            border: 1px solid #eadbc8;
+            border-radius: 16px;
+            background: var(--branco);
+        }
+
+        .info-titulo {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: #98877d;
+            font-size: 10px;
+            font-weight: 800;
+            letter-spacing: .4px;
+        }
+
+        .info-titulo i {
+            color: var(--bordeaux-claro);
+        }
+
+        .info-valor {
+            margin-top: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .valor-com-icone {
+            display: flex;
+            align-items: center;
+            gap: 9px;
+        }
+
+        .valor-com-icone > i {
+            width: 27px;
+            color: var(--bordeaux);
+            text-align: center;
+            font-size: 19px;
+        }
+
+        .info-valor strong {
+            font-size: 14px;
+        }
+
+        .editar-info {
+            width: 31px;
+            height: 31px;
+            flex: none;
+            border: 1px solid #e0ceba;
+            border-radius: 9px;
+            background: var(--branco);
+            color: var(--bordeaux);
+            font-size: 10px;
+        }
+
+        .editar-info:hover {
+            background: var(--bege-claro);
+        }
+
+        /* Dropdowns */
+        .menu-perfil {
+            position: relative;
+        }
+
+        .menu-perfil-lista {
+            width: 215px;
+            padding: 7px;
+            display: none;
+            position: absolute;
+            top: 38px;
+            right: 0;
+            z-index: 40;
+            max-height: 250px;
+            overflow-y: auto;
+            border: 1px solid #dfcebb;
+            border-radius: 14px;
+            background: var(--branco);
+            box-shadow: 0 15px 35px rgba(59,34,31,.16);
+        }
+
+        .menu-perfil.aberto .menu-perfil-lista {
+            display: block;
+        }
+
+        .perfil-opcao {
+            min-height: 40px;
+            padding: 0 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            border-radius: 9px;
+            color: #594941;
+            font-size: 11px;
+            cursor: pointer;
+            transition: .15s;
+        }
+
+        .perfil-opcao:hover {
+            padding-left: 13px;
+            background: var(--bege-claro);
+            color: var(--bordeaux);
+        }
+
+        .perfil-opcao i {
+            width: 22px;
+            color: var(--bordeaux-claro);
+            text-align: center;
+        }
+
+        /* Interesse */
+        .interesse-card {
+            margin-top: 10px;
+            padding: 14px;
+            border: 1px solid #eadbc8;
+            border-radius: 16px;
+            background: var(--branco);
+        }
+
+        .interesse-topo {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: #98877d;
+            font-size: 10px;
+            font-weight: 800;
+            letter-spacing: .4px;
+        }
+
+        .interesse-topo i {
+            color: var(--bordeaux-claro);
+        }
+
+        .interesses {
+            margin-top: 11px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+        }
+
+        .interesse {
+            position: relative;
+        }
+
+        .interesse input {
+            position: absolute;
+            opacity: 0;
+        }
+
+        .interesse label {
+            height: 43px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 8px;
+            border: 1px solid #e0ceba;
+            border-radius: 12px;
+            background: #fff;
+            color: #75645c;
+            font-size: 11px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: .2s;
+        }
+
+        .interesse label i {
+            color: #9c867a;
+        }
+
+        .interesse label:hover {
+            background: var(--bege-claro);
+        }
+
+        .interesse input:checked + label {
+            border-color: var(--bordeaux);
+            background: #f9eded;
+            color: var(--bordeaux);
+        }
+
+        .interesse input:checked + label i {
+            color: var(--bordeaux);
+        }
+
+        /* Configurações */
+        .config-area {
+            margin-top: 14px;
+            padding-top: 14px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            border-top: 1px solid #eadcc9;
+        }
+
+        .config-info {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .config-info > i {
+            width: 36px;
+            height: 36px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border-radius: 11px;
+            background: var(--bege-claro);
+            color: var(--bordeaux);
+        }
+
+        .config-info strong {
+            display: block;
+            font-size: 11px;
+        }
+
+        .config-info span {
+            display: block;
+            margin-top: 2px;
+            color: #95847a;
+            font-size: 9px;
+        }
+
+        .mais-config {
+            min-height: 37px;
+            padding: 0 13px;
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            border: 1px solid #d8c5b0;
+            border-radius: 10px;
+            background: var(--branco);
+            color: var(--bordeaux);
+            text-decoration: none;
+            font-size: 10px;
+            font-weight: 800;
+            transition: .2s;
+        }
+
+        .mais-config:hover {
+            background: var(--bege-claro);
+            transform: translateX(2px);
+        }
+
+        /* Botões finais */
+        .acoes-perfil {
+            margin-top: 16px;
+            display: flex;
+            justify-content: flex-end;
+            gap: 8px;
+        }
+
+        .botao-final {
+            min-width: 140px;
+            height: 41px;
+            padding: 0 15px;
+            border-radius: 11px;
+            font-size: 10px;
+            font-weight: 800;
+            transition: .2s;
+        }
+
+        .botao-final:hover {
+            transform: translateY(-2px);
+        }
+
+        .descartar {
+            border: 1px solid #d5c2ad;
+            background: var(--branco);
+            color: #79685f;
+        }
+
+        .salvar {
+            border: 1px solid var(--bordeaux);
+            background: var(--bordeaux);
+            color: #fff;
+        }
+
+        .salvar:hover {
+            background: var(--bordeaux-escuro);
+        }
+
+        /* Visualização da foto */
+        .modal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            z-index: 500;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            background: rgba(34,17,21,.65);
+        }
+
+        .modal.aberto {
+            display: flex;
+        }
+
+        .modal-fundo {
+            position: absolute;
+            inset: -35px;
+            background-image: url("img/perfil/jigglypuff.webp");
+            background-position: center;
+            background-size: cover;
+            filter: blur(25px);
+            transform: scale(1.12);
+            opacity: .58;
+        }
+
+        .modal-escuro {
+            position: absolute;
+            inset: 0;
+            background: rgba(30,13,18,.45);
+        }
+
+        .modal-caixa {
+            width: min(560px,calc(100% - 40px));
+            max-height: 85vh;
+            padding: 12px;
+            position: relative;
+            z-index: 3;
+            border: 1px solid rgba(255,255,255,.25);
+            border-radius: 24px;
+            background: rgba(255,253,248,.16);
+            box-shadow: 0 30px 80px rgba(0,0,0,.4);
+            backdrop-filter: blur(8px);
+        }
+
+        .modal-caixa img {
+            width: 100%;
+            max-height: calc(85vh - 24px);
+            display: block;
+            object-fit: contain;
+            border-radius: 17px;
+        }
+
+        .fechar-modal {
+            width: 39px;
+            height: 39px;
+            position: absolute;
+            top: -14px;
+            right: -14px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border: 3px solid rgba(255,255,255,.9);
+            border-radius: 50%;
+            background: var(--bordeaux);
+            color: #fff;
+            font-size: 14px;
+        }
+
+        /* Footer */
+        .footer {
+            width: 100%;
+            background: var(--bordeaux-escuro);
+            color: #d5c7bc;
+        }
+
+        .footer-conteudo {
+            width: min(1180px,calc(100% - 50px));
+            margin: auto;
+            padding: 32px 0 17px;
+        }
+
+        .footer-links {
+            padding-bottom: 22px;
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 10px 22px;
+            border-bottom: 1px solid rgba(255,255,255,.09);
+        }
+
+        .footer-links a {
+            color: #d6c9bf;
+            text-decoration: none;
+            font-size: 10px;
+        }
+
+        .footer-links a:hover {
+            color: #fff;
+            text-decoration: underline;
+        }
+
+        .footer-criadores {
+            padding: 22px 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+            border-bottom: 1px solid rgba(255,255,255,.09);
+        }
+
+        .footer-titulo {
+            color: var(--bege);
+            font-size: 11px;
+            font-weight: 700;
+        }
+
+        .criadores {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 10px 25px;
+        }
+
+        .criadores a {
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            color: #ad9c91;
+            text-decoration: none;
+            font-size: 9px;
+        }
+
+        .criadores a:hover {
+            color: #fff;
+        }
+
+        .footer-selos {
+            padding: 22px 0;
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            border-bottom: 1px solid rgba(255,255,255,.09);
+        }
+
+        .selo {
+            min-width: 155px;
+            height: 54px;
+            padding: 8px 12px;
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            border: 1px solid rgba(255,255,255,.11);
+            border-radius: 15px;
+            color: #d6c9bf;
+            text-decoration: none;
+        }
+
+        .selo img {
+            width: 31px;
+            max-height: 32px;
+            object-fit: contain;
+        }
+
+        .selo > i {
+            width: 31px;
+            color: var(--bege);
+            text-align: center;
+            font-size: 21px;
+        }
+
+        .selo div {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .selo strong {
+            color: #fff;
+            font-size: 9px;
+        }
+
+        .selo span {
+            margin-top: 2px;
+            color: #917f75;
+            font-size: 7px;
+        }
+
+        .footer-final {
+            padding-top: 16px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            color: #8e7d74;
+            font-size: 8px;
+        }
+
+        .footer-separador {
+            width: 3px;
+            height: 3px;
+            border-radius: 50%;
+            background: #806d66;
+        }
+
+        /* Responsivo */
+        @media(max-width:850px) {
+            .header-conteudo {
+                flex-wrap: wrap;
+            }
+
+            .perfil-card {
+                grid-template-columns: 1fr;
+            }
+
+            .acoes-foto {
+                width: min(450px,100%);
+                grid-template-columns: repeat(3,1fr);
+            }
+        }
+
+        @media(max-width:650px) {
+            .top-bar {
+                padding: 0 90px;
+            }
+
+            .voltar-topo {
+                left: 7px;
+            }
+
+            .voltar-topo span {
+                display: none;
+            }
+
+            .sobre-link {
+                font-size: 8px;
+                text-align: center;
+            }
+
+            .menus-topo {
+                right: 7px;
+            }
+
+            .acessibilidade-atual span {
+                display: none;
+            }
+
+            .header {
+                padding: 14px;
+            }
+
+            .usuario-header {
+                width: 100%;
+                justify-content: center;
+            }
+
+            .usuario-header-texto {
+                align-items: flex-start;
+            }
+
+            .header-separador {
+                display: none;
+            }
+
+            .pagina {
+                padding: 28px 12px 65px;
+            }
+
+            .perfil-card {
+                padding: 12px;
+            }
+
+            .informacoes {
+                grid-template-columns: 1fr;
+            }
+
+            .config-area {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .mais-config {
+                width: 100%;
+                justify-content: center;
+            }
+
+            .footer-conteudo {
+                width: calc(100% - 30px);
+            }
+
+            .footer-selos {
+                display: grid;
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        @media(max-width:450px) {
+            .acoes-foto,
+            .interesses,
+            .acoes-perfil,
+            .footer-selos {
+                grid-template-columns: 1fr;
+            }
+
+            .acoes-perfil {
+                display: grid;
+            }
+
+            .botao-final {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Faixa superior -->
+    <div class="top-bar">
+
+        <a href="logon.html" class="voltar-topo">
+            <i class="fa-solid fa-arrow-left"></i>
+            <span>VOLTAR</span>
+        </a>
+
+        <a href="sobre.html" class="sobre-link">
+            Conheça mais sobre o FLOPO e seus criadores.
+        </a>
+
+        <div class="menus-topo">
+
+            <!-- Idiomas -->
+            <div class="menu-topo">
+
+                <div class="menu-atual idioma-atual">
+                    <span class="fi fi-br"></span>
+                    <i class="fa-solid fa-chevron-down seta"></i>
+                </div>
+
+                <div class="lista-topo">
+
+                    <div class="opcao-topo idioma-opcao atual">
+                        <span class="fi fi-br"></span>
+                        Português (Brasil)
+                    </div>
+
+                    <a href="ptver.html" class="opcao-topo idioma-opcao">
+                        <span class="fi fi-pt"></span>
+                        Português (Portugal)
+                    </a>
+
+                    <a href="englishver.html" class="opcao-topo idioma-opcao">
+                        <span class="fi fi-gb"></span>
+                        English
+                    </a>
+
+                    <div class="opcao-topo idioma-opcao">
+                        <span class="fi fi-es"></span>
+                        Español
+                    </div>
+
+                    <div class="opcao-topo idioma-opcao">
+                        <span class="fi fi-fr"></span>
+                        Français
+                    </div>
+
+                    <div class="opcao-topo idioma-opcao">
+                        <span class="fi fi-it"></span>
+                        Italiano
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- Acessibilidade -->
+            <div class="menu-topo">
+
+                <div class="menu-atual acessibilidade-atual">
+                    <i class="fa-solid fa-universal-access"></i>
+                    <span>ACESSIBILIDADE</span>
+                    <i class="fa-solid fa-chevron-down seta"></i>
+                </div>
+
+                <div class="lista-topo lista-acessibilidade">
+
+                    <div class="opcao-topo fonte-item">
+
+                        <div class="acessibilidade-info">
+                            <i class="fa-solid fa-font"></i>
+                            <span>Tamanho da fonte</span>
+                        </div>
+
+                        <div class="fonte-popup">
+
+                            <div class="fonte-titulo">Tamanho do texto</div>
+
+                            <div class="fonte-regulagem">
+                                <span>A-</span>
+                                <input type="range" min="1" max="5" value="3">
+                                <span>A+</span>
+                            </div>
+
+                            <div class="fonte-valor">Tamanho padrão</div>
+
+                        </div>
+
+                    </div>
+
+                    <div class="opcao-topo opcao-acessibilidade">
+                        <label>
+                            <div class="acessibilidade-info">
+                                <i class="fa-solid fa-circle-half-stroke"></i>
+                                <span>Alto contraste</span>
+                            </div>
+                            <input type="checkbox" class="check-acessibilidade">
+                        </label>
+                    </div>
+
+                    <div class="opcao-topo opcao-acessibilidade">
+                        <label>
+                            <div class="acessibilidade-info">
+                                <i class="fa-regular fa-circle"></i>
+                                <span>Baixo contraste</span>
+                            </div>
+                            <input type="checkbox" class="check-acessibilidade">
+                        </label>
+                    </div>
+
+                    <div class="opcao-topo opcao-acessibilidade">
+                        <label>
+                            <div class="acessibilidade-info">
+                                <i class="fa-solid fa-volume-high"></i>
+                                <span>Leitor de tela</span>
+                            </div>
+                            <input type="checkbox" class="check-acessibilidade">
+                        </label>
+                    </div>
+
+                    <div class="opcao-topo opcao-acessibilidade">
+                        <label>
+                            <div class="acessibilidade-info">
+                                <i class="fa-solid fa-link"></i>
+                                <span>Destacar links</span>
+                            </div>
+                            <input type="checkbox" class="check-acessibilidade">
+                        </label>
+                    </div>
+
+                    <div class="opcao-topo opcao-acessibilidade">
+                        <label>
+                            <div class="acessibilidade-info">
+                                <i class="fa-solid fa-person-walking"></i>
+                                <span>Reduzir animações</span>
+                            </div>
+                            <input type="checkbox" class="check-acessibilidade">
+                        </label>
+                    </div>
+
+                    <div class="opcao-topo opcao-acessibilidade">
+                        <label>
+                            <div class="acessibilidade-info">
+                                <i class="fa-solid fa-text-height"></i>
+                                <span>Texto mais legível</span>
+                            </div>
+                            <input type="checkbox" class="check-acessibilidade">
+                        </label>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- Header -->
+    <header class="header">
+
+        <div class="header-conteudo">
+
+            <div class="usuario-header">
+
+                <!-- FOTO DO HEADER -->
+                <div class="foto-header">
+                    <img src="img/perfil/jigglypuff.webp" alt="Foto do perfil">
+                </div>
+
+                <div class="usuario-header-texto">
+                    <small>BEM-VINDA,</small>
+                    <strong id="nomeHeader">lokinha_fofa11</strong>
+                </div>
+
+            </div>
+
+            <a href="perfil.html" class="header-icone perfil" title="Perfil">
+                <i class="fa-solid fa-user"></i>
+            </a>
+
+            <a href="relacionamentos.html" class="header-icone" title="Relacionamentos">
+                <i class="fa-solid fa-heart"></i>
+            </a>
+
+            <div class="header-separador"></div>
+
+            <div class="contador moedas" title="Moedas">
+                <i class="fa-solid fa-coins"></i>
+                <span>1.250</span>
+            </div>
+
+            <div class="contador diamantes" title="Diamantes">
+                <i class="fa-solid fa-gem"></i>
+                <span>35</span>
+            </div>
+
+            <div class="header-separador"></div>
+
+            <a href="config.html" class="header-icone" title="Configurações">
+                <i class="fa-solid fa-gear"></i>
+            </a>
+
+        </div>
+
+    </header>
+
+    <!-- Perfil -->
+    <main class="pagina">
+
+        <div class="perfil-pagina">
+
+            <section class="perfil-card">
+
+                <!-- Foto -->
+                <aside class="cartao-foto">
+
+                    <!-- FOTO PRINCIPAL -->
+                    <div class="foto-perfil">
+                        <img src="img/perfil/jigglypuff.webp" alt="Foto de perfil" id="fotoPerfil">
+                    </div>
+
+                    <strong class="nome-foto" id="nomeFoto">
+                        lokinha_fofa11
+                    </strong>
+
+                    <span class="jogador-tag">
+                        JOGADOR FLOPO
+                    </span>
+
+                    <div class="linha-foto"></div>
+
+                    <div class="acoes-foto">
+
+                        <!-- Botão apenas visual -->
+                        <button type="button" class="acao-foto">
+                            <i class="fa-solid fa-image"></i>
+                            Trocar foto
+                        </button>
+
+                        <!-- Abre a visualização -->
+                        <button type="button" class="acao-foto" onclick="visualizarFoto()">
+                            <i class="fa-solid fa-eye"></i>
+                            Visualizar
+                        </button>
+
+                        <!-- Botão apenas visual -->
+                        <button type="button" class="acao-foto remover">
+                            <i class="fa-solid fa-trash"></i>
+                            Excluir foto
+                        </button>
+
+                    </div>
+
+                </aside>
+
+                <!-- Informações -->
+                <div class="perfil-conteudo">
+
+                    <div class="perfil-topo">
+                        <small>MEU PERFIL</small>
+                        <h2>Sobre mim</h2>
+                        <p>Personalize as principais informações do seu perfil.</p>
+                    </div>
+
+                    <!-- Usuário -->
+                    <div class="usuario-card">
+
+                        <div class="usuario-info">
+
+                            <div class="mini-icone">
+                                <i class="fa-solid fa-at"></i>
+                            </div>
+
+                            <div class="usuario-texto" id="usuarioVisual">
+                                <small>NOME DE USUÁRIO</small>
+                                <strong id="nomeUsuario">lokinha_fofa11</strong>
+                            </div>
+
+                            <div class="edicao-usuario" id="edicaoUsuario">
+
+                                <input
+                                    type="text"
+                                    id="usuarioInput"
+                                    maxlength="20"
+                                    value="lokinha_fofa11">
+
+                                <button
+                                    type="button"
+                                    class="confirmar-user"
+                                    onclick="confirmarUsuario()"
+                                    title="Confirmar">
+
+                                    <i class="fa-solid fa-check"></i>
+
+                                </button>
+
+                            </div>
+
+                        </div>
+
+                        <button
+                            type="button"
+                            class="editar-usuario"
+                            id="botaoEditarUsuario"
+                            onclick="editarUsuario()"
+                            title="Editar nome">
+
+                            <i class="fa-solid fa-pen"></i>
+
+                        </button>
+
+                    </div>
+
+                    <!-- Signo e sexo -->
+                    <div class="informacoes">
+
+                        <!-- Signo -->
+                        <div class="info-card">
+
+                            <div class="info-titulo">
+                                <i class="fa-solid fa-star"></i>
+                                SIGNO
+                            </div>
+
+                            <div class="info-valor">
+
+                                <div class="valor-com-icone">
+                                    <i class="fa-solid fa-fire" id="iconeSigno"></i>
+                                    <strong id="textoSigno">Áries</strong>
+                                </div>
+
+                                <div class="menu-perfil" id="menuSigno">
+
+                                    <button type="button" class="editar-info" onclick="abrirMenu('menuSigno')">
+                                        <i class="fa-solid fa-pen"></i>
+                                    </button>
+
+                                    <div class="menu-perfil-lista">
+
+                                        <div class="perfil-opcao" onclick="selecionarSigno('Áries','fa-fire')">
+                                            <i class="fa-solid fa-fire"></i>
+                                            Áries
+                                        </div>
+
+                                        <div class="perfil-opcao" onclick="selecionarSigno('Touro','fa-leaf')">
+                                            <i class="fa-solid fa-leaf"></i>
+                                            Touro
+                                        </div>
+
+                                        <div class="perfil-opcao" onclick="selecionarSigno('Gêmeos','fa-user-group')">
+                                            <i class="fa-solid fa-user-group"></i>
+                                            Gêmeos
+                                        </div>
+
+                                        <div class="perfil-opcao" onclick="selecionarSigno('Câncer','fa-moon')">
+                                            <i class="fa-solid fa-moon"></i>
+                                            Câncer
+                                        </div>
+
+                                        <div class="perfil-opcao" onclick="selecionarSigno('Leão','fa-sun')">
+                                            <i class="fa-solid fa-sun"></i>
+                                            Leão
+                                        </div>
+
+                                        <div class="perfil-opcao" onclick="selecionarSigno('Virgem','fa-seedling')">
+                                            <i class="fa-solid fa-seedling"></i>
+                                            Virgem
+                                        </div>
+
+                                        <div class="perfil-opcao" onclick="selecionarSigno('Libra','fa-scale-balanced')">
+                                            <i class="fa-solid fa-scale-balanced"></i>
+                                            Libra
+                                        </div>
+
+                                        <div class="perfil-opcao" onclick="selecionarSigno('Escorpião','fa-bolt')">
+                                            <i class="fa-solid fa-bolt"></i>
+                                            Escorpião
+                                        </div>
+
+                                        <div class="perfil-opcao" onclick="selecionarSigno('Sagitário','fa-location-arrow')">
+                                            <i class="fa-solid fa-location-arrow"></i>
+                                            Sagitário
+                                        </div>
+
+                                        <div class="perfil-opcao" onclick="selecionarSigno('Capricórnio','fa-mountain')">
+                                            <i class="fa-solid fa-mountain"></i>
+                                            Capricórnio
+                                        </div>
+
+                                        <div class="perfil-opcao" onclick="selecionarSigno('Aquário','fa-water')">
+                                            <i class="fa-solid fa-water"></i>
+                                            Aquário
+                                        </div>
+
+                                        <div class="perfil-opcao" onclick="selecionarSigno('Peixes','fa-fish')">
+                                            <i class="fa-solid fa-fish"></i>
+                                            Peixes
+                                        </div>
+
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                        <!-- Sexo -->
+                        <div class="info-card">
+
+                            <div class="info-titulo">
+                                <i class="fa-solid fa-id-card"></i>
+                                SEXO
+                            </div>
+
+                            <div class="info-valor">
+
+                                <div class="valor-com-icone">
+                                    <i class="fa-solid fa-circle-user" id="iconeSexo"></i>
+                                    <strong id="textoSexo">Prefiro não informar</strong>
+                                </div>
+
+                                <div class="menu-perfil" id="menuSexo">
+
+                                    <button type="button" class="editar-info" onclick="abrirMenu('menuSexo')">
+                                        <i class="fa-solid fa-pen"></i>
+                                    </button>
+
+                                    <div class="menu-perfil-lista">
+
+                                        <div class="perfil-opcao" onclick="selecionarSexo('Prefiro não informar','fa-circle-user')">
+                                            <i class="fa-solid fa-circle-user"></i>
+                                            Prefiro não informar
+                                        </div>
+
+                                        <div class="perfil-opcao" onclick="selecionarSexo('Masculino','fa-mars')">
+                                            <i class="fa-solid fa-mars"></i>
+                                            Masculino
+                                        </div>
+
+                                        <div class="perfil-opcao" onclick="selecionarSexo('Feminino','fa-venus')">
+                                            <i class="fa-solid fa-venus"></i>
+                                            Feminino
+                                        </div>
+
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    <!-- Interesse -->
+                    <div class="interesse-card">
+
+                        <div class="interesse-topo">
+                            <i class="fa-solid fa-heart"></i>
+                            TENHO INTERESSE POR
+                        </div>
+
+                        <div class="interesses">
+
+                            <div class="interesse">
+                                <input type="radio" name="interesse" id="interesseHomens">
+                                <label for="interesseHomens">
+                                    <i class="fa-solid fa-mars"></i>
+                                    Homens
+                                </label>
+                            </div>
+
+                            <div class="interesse">
+                                <input type="radio" name="interesse" id="interesseMulheres">
+                                <label for="interesseMulheres">
+                                    <i class="fa-solid fa-venus"></i>
+                                    Mulheres
+                                </label>
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    <!-- Configurações -->
+                    <div class="config-area">
+
+                        <div class="config-info">
+
+                            <i class="fa-solid fa-sliders"></i>
+
+                            <div>
+                                <strong>Outras preferências</strong>
+                                <span>Privacidade, acessibilidade e configurações gerais.</span>
+                            </div>
+
+                        </div>
+
+                        <a href="config.html" class="mais-config">
+                            Mais configurações...
+                            <i class="fa-solid fa-arrow-right"></i>
+                        </a>
+
+                    </div>
+
+                    <!-- Ações -->
+                    <div class="acoes-perfil">
+
+                        <button type="button" class="botao-final descartar" onclick="descartarAlteracoes()">
+                            DESCARTAR
+                        </button>
+
+                        <button type="button" class="botao-final salvar" onclick="salvarPerfil()">
+                            SALVAR ALTERAÇÕES
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+        </div>
+
+    </main>
+
+    <!-- Visualização da foto -->
+    <div class="modal" id="modalFoto">
+
+        <div class="modal-fundo"></div>
+        <div class="modal-escuro"></div>
+
+        <div class="modal-caixa">
+
+            <button type="button" class="fechar-modal" onclick="fecharFoto()">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+
+            <img src="img/perfil/jigglypuff.webp" alt="Foto de perfil ampliada">
+
+        </div>
+
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+
+        <div class="footer-conteudo">
+
+            <div class="footer-links">
+                <a href="suporte.html">Contato / Suporte</a>
+                <a href="faq.html">FAQ</a>
+                <a href="termos.html">Termos de Uso</a>
+                <a href="privacidade.html">Política de Privacidade</a>
+                <a href="mencoes-legais.html">Menções Legais</a>
+                <a href="creditos.html">Créditos</a>
+                <a href="acessibilidade.html">Acessibilidade</a>
+                <a href="sobre.html">Sobre o FLOPO</a>
+                <a href="diretrizes.html">Diretrizes da Comunidade</a>
+                <a href="licencas.html">Licenças</a>
+            </div>
+
+            <div class="footer-criadores">
+
+                <span class="footer-titulo">Criado por</span>
+
+                <div class="criadores">
+
+                    <a href="https://www.instagram.com/aammaciel/" target="_blank">
+                        <i class="fa-brands fa-instagram"></i>
+                        Athus A. Maciel
+                    </a>
+
+                    <a href="https://www.instagram.com/eloha__silvaz/" target="_blank">
+                        <i class="fa-brands fa-instagram"></i>
+                        Eloha Silva
+                    </a>
+
+                    <a href="https://www.instagram.com/isabellebarros.__/" target="_blank">
+                        <i class="fa-brands fa-instagram"></i>
+                        Isabelle Barros
+                    </a>
+
+                    <a href="https://www.instagram.com/luanna_.rodrigues/" target="_blank">
+                        <i class="fa-brands fa-instagram"></i>
+                        Luanna Rodrigues
+                    </a>
+
+                    <a href="https://www.instagram.com/sarahvnasc_/" target="_blank">
+                        <i class="fa-brands fa-instagram"></i>
+                        Sarah V. Nascimento
+                    </a>
+
+                </div>
+
+            </div>
+
+            <div class="footer-selos">
+
+                <a href="https://www.w3.org/html/logo/" target="_blank" class="selo">
+
+                    <img
+                        src="https://www.w3.org/html/logo/downloads/HTML5_Logo_64.png"
+                        alt="HTML5">
+
+                    <div>
+                        <strong>HTML5</strong>
+                        <span>Tecnologia web</span>
+                    </div>
+
+                </a>
+
+                <a href="https://validator.w3.org/" target="_blank" class="selo">
+
+                    <i class="fa-solid fa-code"></i>
+
+                    <div>
+                        <strong>W3C</strong>
+                        <span>Padrões da web</span>
+                    </div>
+
+                </a>
+
+                <a
+                    href="https://www.w3.org/WAI/standards-guidelines/wcag/"
+                    target="_blank"
+                    class="selo">
+
+                    <i class="fa-solid fa-universal-access"></i>
+
+                    <div>
+                        <strong>WCAG</strong>
+                        <span>Acessibilidade digital</span>
+                    </div>
+
+                </a>
+
+                <a href="privacidade.html" class="selo">
+
+                    <i class="fa-solid fa-shield-halved"></i>
+
+                    <div>
+                        <strong>LGPD</strong>
+                        <span>Privacidade de dados</span>
+                    </div>
+
+                </a>
+
+            </div>
+
+            <div class="footer-final">
+
+                <span>© 2026 FLOPO. Todos os direitos reservados.</span>
+                <span class="footer-separador"></span>
+                <span>Criado em 2026</span>
+                <span class="footer-separador"></span>
+                <span>Brasil</span>
+                <span class="footer-separador"></span>
+                <span>Versão 1.0.0</span>
+
+            </div>
+
+        </div>
+
+    </footer>
+
+    <script>
+        /* Editar usuário */
+        function editarUsuario() {
+            document.getElementById("usuarioVisual").style.display = "none";
+            document.getElementById("edicaoUsuario").classList.add("ativo");
+            document.getElementById("botaoEditarUsuario").style.display = "none";
+        }
+
+        function confirmarUsuario() {
+            let usuario = document.getElementById("usuarioInput").value;
+
+            if (usuario == "") {
+                return;
+            }
+
+            document.getElementById("nomeUsuario").innerText = usuario;
+            document.getElementById("nomeFoto").innerText = usuario;
+            document.getElementById("nomeHeader").innerText = usuario;
+
+            document.getElementById("usuarioVisual").style.display = "block";
+            document.getElementById("edicaoUsuario").classList.remove("ativo");
+            document.getElementById("botaoEditarUsuario").style.display = "flex";
+        }
+
+        /* Abrir menus */
+        function abrirMenu(id) {
+            document.getElementById(id).classList.toggle("aberto");
+        }
+
+        /* Signo */
+        function selecionarSigno(nome, icone) {
+            document.getElementById("textoSigno").innerText = nome;
+            document.getElementById("iconeSigno").className = "fa-solid " + icone;
+            document.getElementById("menuSigno").classList.remove("aberto");
+        }
+
+        /* Sexo */
+        function selecionarSexo(nome, icone) {
+            document.getElementById("textoSexo").innerText = nome;
+            document.getElementById("iconeSexo").className = "fa-solid " + icone;
+            document.getElementById("menuSexo").classList.remove("aberto");
+        }
+
+        /* Visualizar foto */
+        function visualizarFoto() {
+            document.getElementById("modalFoto").classList.add("aberto");
+        }
+
+        function fecharFoto() {
+            document.getElementById("modalFoto").classList.remove("aberto");
+        }
+
+        /* Salvar apenas visualmente */
+        function salvarPerfil() {
+            if (document.getElementById("edicaoUsuario").classList.contains("ativo")) {
+                confirmarUsuario();
+            }
+        }
+
+        /* Voltar para os valores do HTML */
+        function descartarAlteracoes() {
+            document.getElementById("nomeUsuario").innerText = "lokinha_fofa11";
+            document.getElementById("nomeFoto").innerText = "lokinha_fofa11";
+            document.getElementById("nomeHeader").innerText = "lokinha_fofa11";
+            document.getElementById("usuarioInput").value = "lokinha_fofa11";
+
+            document.getElementById("textoSigno").innerText = "Áries";
+            document.getElementById("iconeSigno").className = "fa-solid fa-fire";
+
+            document.getElementById("textoSexo").innerText = "Prefiro não informar";
+            document.getElementById("iconeSexo").className = "fa-solid fa-circle-user";
+
+            document.getElementById("interesseHomens").checked = false;
+            document.getElementById("interesseMulheres").checked = false;
+
+            document.getElementById("usuarioVisual").style.display = "block";
+            document.getElementById("edicaoUsuario").classList.remove("ativo");
+            document.getElementById("botaoEditarUsuario").style.display = "flex";
+        }
+    </script>
+
+</body>
+</html>
