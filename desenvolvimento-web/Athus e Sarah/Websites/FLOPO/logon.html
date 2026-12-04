@@ -1,0 +1,1811 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FLOPO</title>
+
+    <link rel="icon" type="image/png" href="img/favicon.png">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/lipis/flag-icons@7.3.2/css/flag-icons.min.css">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --creme: #fff8ed;
+            --bege: #ead7ba;
+            --bege-claro: #f5e8d5;
+            --bordeaux: #6a2438;
+            --bordeaux-claro: #8a4054;
+            --bordeaux-escuro: #451724;
+            --verde: #667a54;
+            --verde-claro: #82956f;
+            --marrom: #3d2b27;
+            --branco: #fffdf8;
+        }
+
+        body {
+            min-height: 100vh;
+            font-family: Arial, Helvetica, sans-serif;
+            background: var(--creme);
+            color: var(--marrom);
+        }
+
+        /* Faixa superior */
+        .top-bar {
+            width: 100%;
+            height: 36px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            z-index: 100;
+            background: var(--bordeaux-escuro);
+            border-bottom: 1px solid rgba(255,255,255,.1);
+        }
+
+        .sobre-link {
+            color: #fff;
+            text-decoration: none;
+            font-size: 11px;
+            letter-spacing: .3px;
+            transition: .2s;
+        }
+
+        .sobre-link:hover {
+            opacity: .75;
+        }
+
+        /* Sair da conta */
+        .sair-conta {
+            height: 27px;
+            padding: 0 11px;
+            position: absolute;
+            left: 28px;
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            border: 1px solid rgba(255,255,255,.15);
+            border-radius: 15px;
+            background: rgba(255,255,255,.08);
+            color: #fff;
+            text-decoration: none;
+            font-size: 9px;
+            font-weight: 700;
+            letter-spacing: .4px;
+            transition: .2s;
+        }
+
+        .sair-conta i {
+            font-size: 8px;
+            transition: .2s;
+        }
+
+        .sair-conta:hover {
+            background: rgba(255,255,255,.16);
+        }
+
+        .sair-conta:hover i {
+            transform: translateX(-2px);
+        }
+
+        /* Menus superiores */
+        .menus-topo {
+            height: 100%;
+            position: absolute;
+            top: 0;
+            right: 28px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .menu-topo {
+            height: 100%;
+            position: relative;
+            display: flex;
+            align-items: center;
+        }
+
+        .menu-atual {
+            height: 27px;
+            padding: 0 11px;
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            border: 1px solid rgba(255,255,255,.15);
+            border-radius: 15px;
+            background: rgba(255,255,255,.08);
+            color: #fff;
+            font-size: 9px;
+            cursor: pointer;
+            transition: .2s;
+        }
+
+        .menu-atual:hover {
+            background: rgba(255,255,255,.16);
+        }
+
+        .menu-atual .seta {
+            font-size: 7px;
+            transition: .2s;
+        }
+
+        .menu-topo:hover .seta {
+            transform: rotate(180deg);
+        }
+
+        /* Listas superiores */
+        .lista-topo {
+            width: 225px;
+            padding: 7px;
+            display: none;
+            position: absolute;
+            top: 32px;
+            right: 0;
+            background: var(--branco);
+            border: 1px solid #e4d5c0;
+            border-radius: 14px;
+            box-shadow: 0 14px 35px rgba(57,34,31,.17);
+            animation: abrirLista .18s ease;
+        }
+
+        .menu-topo:hover .lista-topo {
+            display: block;
+        }
+
+        .opcao-topo {
+            width: 100%;
+            min-height: 40px;
+            padding: 0 10px;
+            display: flex;
+            align-items: center;
+            gap: 11px;
+            border-radius: 9px;
+            color: var(--marrom);
+            text-decoration: none;
+            font-size: 11px;
+            cursor: pointer;
+        }
+
+        .opcao-topo:hover {
+            background: var(--bege-claro);
+        }
+
+        /* Idiomas */
+        .idioma-atual .fi {
+            width: 23px;
+            height: 15px;
+            border-radius: 2px;
+        }
+
+        .idioma-opcao .fi {
+            width: 26px;
+            height: 17px;
+            border-radius: 2px;
+        }
+
+        .idioma-opcao.atual {
+            background: var(--bege-claro);
+            font-weight: 600;
+        }
+
+        /* Acessibilidade */
+        .lista-acessibilidade {
+            width: 255px;
+        }
+
+        .opcao-acessibilidade {
+            justify-content: space-between;
+            position: relative;
+        }
+
+        .acessibilidade-info {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .acessibilidade-info i {
+            width: 17px;
+            text-align: center;
+            color: var(--bordeaux);
+        }
+
+        .opcao-acessibilidade label {
+            width: 100%;
+            min-height: 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+        }
+
+        .check-acessibilidade {
+            width: 15px;
+            height: 15px;
+            accent-color: var(--bordeaux);
+        }
+
+        /* Fonte */
+        .fonte-popup {
+            width: 215px;
+            padding: 14px;
+            display: none;
+            position: absolute;
+            top: -5px;
+            right: calc(100% + 8px);
+            background: var(--branco);
+            border: 1px solid #e4d5c0;
+            border-radius: 12px;
+            box-shadow: 0 14px 35px rgba(57,34,31,.17);
+        }
+
+        .fonte-item:hover .fonte-popup {
+            display: block;
+        }
+
+        .fonte-popup::before {
+            content: "";
+            width: 12px;
+            height: 100%;
+            position: absolute;
+            right: -12px;
+            top: 0;
+        }
+
+        .fonte-titulo {
+            margin-bottom: 10px;
+            color: var(--marrom);
+            font-size: 10px;
+            font-weight: 600;
+        }
+
+        .fonte-regulagem {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .fonte-regulagem input {
+            width: 125px;
+            accent-color: var(--bordeaux);
+        }
+
+        .fonte-regulagem span {
+            color: var(--marrom);
+            font-size: 10px;
+            font-weight: 600;
+        }
+
+        .fonte-valor {
+            margin-top: 7px;
+            color: #92867e;
+            text-align: center;
+            font-size: 8px;
+        }
+
+        /* Header */
+        .header {
+            width: 100%;
+            min-height: 86px;
+            padding: 15px 30px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            z-index: 50;
+            background: rgba(255,248,237,.97);
+            border-bottom: 1px solid #e3d4bf;
+            box-shadow: 0 5px 20px rgba(58,35,31,.07);
+        }
+
+        .header-conteudo {
+            width: min(1180px,100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+        }
+
+        /* Usuário */
+        .usuario {
+            min-width: 205px;
+            margin-right: 4px;
+            display: flex;
+            justify-content: flex-end;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .foto-header {
+            width: 42px;
+            height: 42px;
+            flex: none;
+            overflow: hidden;
+            border: 2px solid #d8c3aa;
+            border-radius: 50%;
+            background: var(--bege-claro);
+            box-shadow: 0 4px 10px rgba(69,23,36,.09);
+        }
+
+        .foto-header img {
+            width: 100%;
+            height: 100%;
+            display: block;
+            object-fit: cover;
+        }
+
+        .usuario-texto {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+        }
+
+        .usuario small {
+            margin-bottom: 2px;
+            color: #928178;
+            font-size: 7px;
+            font-weight: 700;
+            letter-spacing: .6px;
+        }
+
+        .usuario strong {
+            color: var(--bordeaux);
+            font-size: 13px;
+        }
+
+        /* Ícones do header */
+        .header-icone {
+            width: 43px;
+            height: 43px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border: 1px solid #d8c4aa;
+            border-radius: 14px;
+            background: var(--branco);
+            color: var(--bordeaux);
+            text-decoration: none;
+            font-size: 17px;
+            transition: .2s;
+        }
+
+        .header-icone:hover {
+            border-color: var(--bordeaux);
+            background: var(--bege-claro);
+            transform: translateY(-2px);
+        }
+
+        /* Perfil */
+        .perfil {
+            border-color: var(--bordeaux);
+            background: var(--bordeaux);
+            color: #fff;
+        }
+
+        .perfil:hover {
+            background: var(--bordeaux-claro);
+            color: #fff;
+        }
+
+        /* Relacionamentos */
+        .relacionamentos i {
+            transition: .2s;
+        }
+
+        .relacionamentos:hover i {
+            transform: scale(1.12);
+        }
+
+        /* Separadores */
+        .header-separador {
+            width: 1px;
+            height: 33px;
+            margin: 0 3px;
+            background: #ddcbb4;
+        }
+
+        /* Contadores */
+        .contador {
+            height: 43px;
+            min-width: 95px;
+            padding: 0 14px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 8px;
+            border: 1px solid #d8c4aa;
+            border-radius: 14px;
+            background: var(--branco);
+            color: var(--marrom);
+            font-size: 11px;
+            font-weight: 800;
+        }
+
+        .contador i {
+            font-size: 16px;
+        }
+
+        .moedas i {
+            color: #c39238;
+        }
+
+        .diamantes i {
+            color: #6993a8;
+        }
+
+        /* Hero */
+        .hero {
+            min-height: 720px;
+            position: relative;
+            overflow: hidden;
+            background: url("img/banner_index.png") center center / cover no-repeat;
+        }
+
+        .hero::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background:
+                linear-gradient(
+                    90deg,
+                    rgba(42,22,24,.58) 0%,
+                    rgba(62,31,32,.27) 38%,
+                    rgba(255,248,237,.05) 63%,
+                    rgba(69,23,36,.16) 100%
+                );
+        }
+
+        .hero::after {
+            content: "";
+            position: absolute;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            height: 170px;
+            background: linear-gradient(transparent,var(--creme));
+        }
+
+        /* Detalhes */
+        .brilho {
+            width: 8px;
+            height: 8px;
+            position: absolute;
+            z-index: 2;
+            border-radius: 50%;
+            background: rgba(255,255,255,.8);
+            box-shadow: 0 0 13px rgba(255,255,255,.9);
+            animation: piscar 3s infinite;
+        }
+
+        .brilho1 {
+            top: 15%;
+            left: 12%;
+        }
+
+        .brilho2 {
+            top: 24%;
+            right: 18%;
+            animation-delay: 1s;
+        }
+
+        .brilho3 {
+            top: 58%;
+            left: 44%;
+            animation-delay: 2s;
+        }
+
+        .hero-conteudo {
+            width: min(1180px,calc(100% - 50px));
+            min-height: 720px;
+            margin: auto;
+            padding: 46px 0 70px;
+            position: relative;
+            z-index: 3;
+            display: grid;
+            grid-template-columns: 1fr 395px;
+            align-items: center;
+            gap: 75px;
+        }
+
+        /* Principal */
+        .hero-principal {
+            max-width: 600px;
+        }
+
+        .logo-principal {
+            width: 470px;
+            max-width: 95%;
+            display: block;
+            margin-bottom: 18px;
+            filter: drop-shadow(0 10px 10px rgba(31,14,18,.18));
+        }
+
+        .mini-etiqueta {
+            width: fit-content;
+            margin-bottom: 14px;
+            padding: 7px 13px;
+            border: 1px solid rgba(255,255,255,.25);
+            border-radius: 20px;
+            background: rgba(69,23,36,.65);
+            color: #fff7ec;
+            backdrop-filter: blur(8px);
+            font-size: 9px;
+            font-weight: 700;
+            letter-spacing: .9px;
+        }
+
+        .hero-titulo {
+            margin-bottom: 13px;
+            color: #fffdf8;
+            font-size: 35px;
+            line-height: 1.1;
+            text-shadow: 0 3px 12px rgba(35,16,18,.5);
+        }
+
+        .hero-frase {
+            width: 520px;
+            max-width: 100%;
+            margin-bottom: 25px;
+            color: #fff8ed;
+            font-size: 14px;
+            line-height: 1.65;
+            text-shadow: 0 2px 8px rgba(35,16,18,.55);
+        }
+
+        /* Ações */
+        .acoes {
+            display: flex;
+            align-items: center;
+            gap: 13px;
+        }
+
+        .iniciar-historia {
+            min-width: 330px;
+            height: 68px;
+            padding: 0 28px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+            border: 2px solid #f5ddbd;
+            border-radius: 19px;
+            background: var(--creme);
+            color: var(--bordeaux);
+            box-shadow:
+                0 10px 0 #c8ac88,
+                0 18px 30px rgba(48,20,27,.25);
+            text-decoration: none;
+            font-size: 20px;
+            font-weight: 800;
+            letter-spacing: .2px;
+            transition: .2s;
+            animation: flutuar 2.5s ease-in-out infinite;
+        }
+
+        .iniciar-historia::after {
+            content: "";
+            width: 55px;
+            height: 150px;
+            position: absolute;
+            top: -40px;
+            left: -80px;
+            transform: rotate(25deg);
+            background: rgba(255,255,255,.55);
+            animation: brilhoBotao 4s infinite;
+        }
+
+        .iniciar-historia:hover {
+            background: #fffdf8;
+            color: var(--bordeaux-escuro);
+        }
+
+        .continuar-historia {
+            color: #fff8ed;
+            text-decoration: none;
+            font-size: 15px;
+            font-weight: 700;
+            cursor: pointer;
+            text-shadow: 0 2px 6px rgba(35,16,18,.6);
+            transition: .2s;
+        }
+
+        .continuar-historia:hover {
+            color: #fff;
+            text-decoration: underline;
+        }
+
+        /* Recursos */
+        .recursos {
+            margin-top: 27px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .recurso {
+            padding: 8px 12px;
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            border: 1px solid rgba(255,255,255,.18);
+            border-radius: 20px;
+            background: rgba(69,23,36,.48);
+            color: #fff8ed;
+            backdrop-filter: blur(6px);
+            font-size: 8px;
+        }
+
+        .recurso i {
+            color: #f0d8b5;
+            font-size: 10px;
+        }
+
+        /* Painel NPC */
+        .painel {
+            padding: 16px;
+            border: 1px solid rgba(255,255,255,.3);
+            border-radius: 28px;
+            background: rgba(255,248,237,.89);
+            box-shadow:
+                0 25px 55px rgba(46,22,25,.26),
+                inset 0 1px rgba(255,255,255,.8);
+            backdrop-filter: blur(9px);
+        }
+
+        .painel-topo {
+            margin-bottom: 12px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .painel-topo div {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .painel-topo small {
+            margin-bottom: 2px;
+            color: var(--verde);
+            font-size: 7px;
+            font-weight: 700;
+            letter-spacing: .8px;
+        }
+
+        .painel-topo strong {
+            color: var(--bordeaux);
+            font-size: 13px;
+        }
+
+        .npc-contador {
+            padding: 5px 9px;
+            border-radius: 12px;
+            background: var(--bege);
+            color: var(--bordeaux);
+            font-size: 8px;
+            font-weight: 700;
+        }
+
+        /* Foto NPC */
+        .npc-card {
+            height: 305px;
+            position: relative;
+            overflow: hidden;
+            border-radius: 21px;
+            background: var(--bege);
+        }
+
+        .npc-imagem {
+            width: 100%;
+            height: 100%;
+            display: block;
+            object-fit: cover;
+            transition: opacity .3s;
+        }
+
+        .npc-card::after {
+            content: "";
+            position: absolute;
+            inset: 45% 0 0;
+            background: linear-gradient(transparent,rgba(41,19,23,.72));
+        }
+
+        .npc-nome {
+            position: absolute;
+            left: 16px;
+            bottom: 16px;
+            z-index: 3;
+            color: #fff;
+            font-size: 19px;
+            font-weight: 800;
+            text-shadow: 0 2px 8px rgba(0,0,0,.5);
+        }
+
+        .npc-nome span {
+            display: block;
+            margin-bottom: 3px;
+            color: #f3ddbe;
+            font-size: 7px;
+            letter-spacing: .8px;
+        }
+
+        .npc-nome a {
+            color: #fff;
+            text-decoration: none;
+        }
+
+        .npc-nome a:hover {
+            text-decoration: underline;
+        }
+
+        /* NPC informações */
+        .npc-info {
+            margin-top: 11px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .famous-texto {
+            color: #76645a;
+            font-size: 7px;
+            line-height: 1.3;
+        }
+
+        .famous-texto strong {
+            display: block;
+            margin-top: 2px;
+            color: var(--bordeaux);
+            font-size: 10px;
+            font-weight: 800;
+        }
+
+        .famous-home {
+            width: 70px;
+            height: 42px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: transparent;
+        }
+
+        .famous-home img {
+            width: 70px;
+            height: auto;
+            display: block;
+            object-fit: contain;
+        }
+
+        /* Plataformas */
+        .jogue-tambem {
+            margin-top: 13px;
+            padding-top: 13px;
+            border-top: 1px solid #dfcfba;
+        }
+
+        .jogue-tambem > span {
+            display: block;
+            margin-bottom: 8px;
+            color: #7c6b61;
+            font-size: 7px;
+            font-weight: 700;
+            letter-spacing: .8px;
+        }
+
+        .plataformas {
+            display: grid;
+            grid-template-columns: repeat(3,1fr);
+            gap: 7px;
+        }
+
+        .plataforma {
+            min-height: 56px;
+            padding: 8px 5px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            gap: 4px;
+            border: 1px solid #ddcab0;
+            border-radius: 13px;
+            background: var(--bege-claro);
+            color: var(--marrom);
+            text-decoration: none;
+            font-size: 7px;
+            font-weight: 700;
+            transition: .2s;
+        }
+
+        .plataforma:hover {
+            background: var(--bege);
+            transform: translateY(-2px);
+        }
+
+        .plataforma i {
+            color: var(--bordeaux);
+            font-size: 17px;
+        }
+
+        /* Faixa inferior */
+        .hero-faixa {
+            width: min(550px,calc(100% - 50px));
+            padding: 15px 22px;
+            position: absolute;
+            left: 50%;
+            bottom: 22px;
+            z-index: 5;
+            transform: translateX(-50%);
+            display: grid;
+            grid-template-columns: repeat(2,1fr);
+            border: 1px solid rgba(255,255,255,.35);
+            border-radius: 18px;
+            background: rgba(255,248,237,.88);
+            box-shadow: 0 13px 35px rgba(58,31,31,.15);
+            backdrop-filter: blur(8px);
+        }
+
+        .faixa-item {
+            padding: 3px 18px;
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            border-right: 1px solid #ddcbb5;
+        }
+
+        .faixa-item:last-child {
+            border-right: 0;
+        }
+
+        .faixa-item i {
+            color: var(--bordeaux);
+            font-size: 18px;
+        }
+
+        .faixa-item div {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .faixa-item strong {
+            color: var(--marrom);
+            font-size: 9px;
+        }
+
+        .faixa-item span {
+            margin-top: 2px;
+            color: #8c7c72;
+            font-size: 7px;
+        }
+
+        /* Footer */
+        .footer {
+            width: 100%;
+            background: var(--bordeaux-escuro);
+            color: #d5c7bc;
+        }
+
+        .footer-conteudo {
+            width: min(1180px,calc(100% - 50px));
+            margin: auto;
+            padding: 32px 0 17px;
+        }
+
+        /* Links */
+        .footer-links {
+            padding-bottom: 22px;
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 10px 22px;
+            border-bottom: 1px solid rgba(255,255,255,.09);
+        }
+
+        .footer-links a {
+            color: #d6c9bf;
+            text-decoration: none;
+            font-size: 10px;
+        }
+
+        .footer-links a:hover {
+            color: #fff;
+            text-decoration: underline;
+        }
+
+        /* Criadores */
+        .footer-criadores {
+            padding: 22px 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+            border-bottom: 1px solid rgba(255,255,255,.09);
+        }
+
+        .footer-titulo {
+            color: var(--bege);
+            font-size: 11px;
+            font-weight: 700;
+        }
+
+        .criadores {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 10px 25px;
+        }
+
+        .criadores a {
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            color: #ad9c91;
+            text-decoration: none;
+            font-size: 9px;
+        }
+
+        .criadores a:hover {
+            color: #fff;
+        }
+
+        /* Selos */
+        .footer-selos {
+            padding: 22px 0;
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            border-bottom: 1px solid rgba(255,255,255,.09);
+        }
+
+        .selo {
+            min-width: 155px;
+            height: 54px;
+            padding: 8px 12px;
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            border: 1px solid rgba(255,255,255,.11);
+            border-radius: 15px;
+            color: #d6c9bf;
+            text-decoration: none;
+        }
+
+        .selo img {
+            width: 31px;
+            max-height: 32px;
+            object-fit: contain;
+        }
+
+        .selo > i {
+            width: 31px;
+            text-align: center;
+            color: var(--bege);
+            font-size: 21px;
+        }
+
+        .selo div {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .selo strong {
+            color: #fff;
+            font-size: 9px;
+        }
+
+        .selo span {
+            margin-top: 2px;
+            color: #917f75;
+            font-size: 7px;
+        }
+
+        /* Rodapé final */
+        .footer-final {
+            padding-top: 16px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            color: #8e7d74;
+            font-size: 8px;
+        }
+
+        .footer-separador {
+            width: 3px;
+            height: 3px;
+            border-radius: 50%;
+            background: #806d66;
+        }
+
+        /* Animações */
+        @keyframes abrirLista {
+            from {
+                opacity: 0;
+                transform: translateY(-5px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes flutuar {
+            0%,100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-4px);
+            }
+        }
+
+        @keyframes brilhoBotao {
+            0%,65% {
+                left: -80px;
+            }
+
+            85%,100% {
+                left: 110%;
+            }
+        }
+
+        @keyframes piscar {
+            0%,100% {
+                opacity: .25;
+                transform: scale(.7);
+            }
+
+            50% {
+                opacity: 1;
+                transform: scale(1.2);
+            }
+        }
+
+        /* Responsividade */
+        @media(max-width:1050px) {
+            .hero-conteudo {
+                grid-template-columns: 1fr 360px;
+                gap: 35px;
+            }
+        }
+
+        @media(max-width:850px) {
+            .header-conteudo {
+                justify-content: center;
+                flex-wrap: wrap;
+            }
+
+            .hero {
+                min-height: 1100px;
+            }
+
+            .hero-conteudo {
+                grid-template-columns: 1fr;
+                padding-bottom: 190px;
+            }
+
+            .hero-principal {
+                margin: auto;
+                text-align: center;
+            }
+
+            .logo-principal {
+                margin-left: auto;
+                margin-right: auto;
+            }
+
+            .mini-etiqueta {
+                margin-left: auto;
+                margin-right: auto;
+            }
+
+            .acoes,
+            .recursos {
+                justify-content: center;
+            }
+
+            .painel {
+                width: 395px;
+                max-width: 100%;
+                margin: auto;
+            }
+        }
+
+        @media(max-width:650px) {
+            .top-bar {
+                padding: 0 105px;
+            }
+
+            .sair-conta {
+                left: 7px;
+            }
+
+            .sair-conta span {
+                display: none;
+            }
+
+            .sobre-link {
+                text-align: center;
+                font-size: 8px;
+            }
+
+            .menus-topo {
+                right: 7px;
+            }
+
+            .acessibilidade-atual span {
+                display: none;
+            }
+
+            .header {
+                padding: 14px;
+            }
+
+            .header-conteudo {
+                width: 100%;
+                gap: 8px;
+            }
+
+            .usuario {
+                width: 100%;
+                margin: 0 0 4px;
+                justify-content: center;
+            }
+
+            .usuario-texto {
+                align-items: flex-start;
+            }
+
+            .header-separador {
+                display: none;
+            }
+
+            .contador {
+                min-width: 82px;
+                padding: 0 10px;
+            }
+
+            .hero-conteudo {
+                width: calc(100% - 26px);
+            }
+
+            .hero-titulo {
+                font-size: 28px;
+            }
+
+            .acoes {
+                flex-direction: column;
+            }
+
+            .iniciar-historia {
+                min-width: 0;
+                width: 100%;
+                font-size: 17px;
+            }
+
+            .hero-faixa {
+                width: calc(100% - 26px);
+                grid-template-columns: 1fr;
+            }
+
+            .faixa-item {
+                border-right: 0;
+                border-bottom: 1px solid #ddcbb5;
+            }
+
+            .faixa-item:last-child {
+                border-bottom: 0;
+            }
+
+            .footer-conteudo {
+                width: calc(100% - 30px);
+            }
+
+            .footer-selos {
+                display: grid;
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        @media(max-width:450px) {
+            .header-icone {
+                width: 40px;
+                height: 40px;
+            }
+
+            .contador {
+                height: 40px;
+                min-width: 75px;
+                font-size: 10px;
+            }
+
+            .plataformas {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-selos {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Faixa superior -->
+    <div class="top-bar">
+
+        <a href="index.html" class="sair-conta">
+            <i class="fa-solid fa-power-off"></i>
+            <span>SAIR DA CONTA</span>
+        </a>
+
+        <a href="sobre.html" class="sobre-link">
+            Conheça mais sobre o FLOPO e seus criadores.
+        </a>
+
+        <div class="menus-topo">
+
+            <!-- Idiomas -->
+            <div class="menu-topo">
+
+                <div class="menu-atual idioma-atual">
+                    <span class="fi fi-br"></span>
+                    <i class="fa-solid fa-chevron-down seta"></i>
+                </div>
+
+                <div class="lista-topo">
+
+                    <div class="opcao-topo idioma-opcao atual">
+                        <span class="fi fi-br"></span>
+                        <span>Português (Brasil)</span>
+                    </div>
+
+                    <a href="ptver.html" class="opcao-topo idioma-opcao">
+                        <span class="fi fi-pt"></span>
+                        <span>Português (Portugal)</span>
+                    </a>
+
+                    <a href="englishver.html" class="opcao-topo idioma-opcao">
+                        <span class="fi fi-gb"></span>
+                        <span>English</span>
+                    </a>
+
+                    <div class="opcao-topo idioma-opcao">
+                        <span class="fi fi-es"></span>
+                        <span>Español</span>
+                    </div>
+
+                    <div class="opcao-topo idioma-opcao">
+                        <span class="fi fi-fr"></span>
+                        <span>Français</span>
+                    </div>
+
+                    <div class="opcao-topo idioma-opcao">
+                        <span class="fi fi-it"></span>
+                        <span>Italiano</span>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- Acessibilidade -->
+            <div class="menu-topo">
+
+                <div class="menu-atual acessibilidade-atual">
+                    <i class="fa-solid fa-universal-access"></i>
+                    <span>ACESSIBILIDADE</span>
+                    <i class="fa-solid fa-chevron-down seta"></i>
+                </div>
+
+                <div class="lista-topo lista-acessibilidade">
+
+                    <div class="opcao-topo opcao-acessibilidade fonte-item">
+
+                        <div class="acessibilidade-info">
+                            <i class="fa-solid fa-font"></i>
+                            <span>Tamanho da fonte</span>
+                        </div>
+
+                        <div class="fonte-popup">
+
+                            <div class="fonte-titulo">Tamanho do texto</div>
+
+                            <div class="fonte-regulagem">
+                                <span>A−</span>
+                                <input type="range" min="1" max="5" value="3">
+                                <span>A+</span>
+                            </div>
+
+                            <div class="fonte-valor">Tamanho padrão</div>
+
+                        </div>
+                    </div>
+
+                    <div class="opcao-topo opcao-acessibilidade">
+                        <label>
+                            <div class="acessibilidade-info">
+                                <i class="fa-solid fa-circle-half-stroke"></i>
+                                <span>Alto contraste</span>
+                            </div>
+                            <input type="checkbox" class="check-acessibilidade">
+                        </label>
+                    </div>
+
+                    <div class="opcao-topo opcao-acessibilidade">
+                        <label>
+                            <div class="acessibilidade-info">
+                                <i class="fa-regular fa-circle"></i>
+                                <span>Baixo contraste</span>
+                            </div>
+                            <input type="checkbox" class="check-acessibilidade">
+                        </label>
+                    </div>
+
+                    <div class="opcao-topo opcao-acessibilidade">
+                        <label>
+                            <div class="acessibilidade-info">
+                                <i class="fa-solid fa-volume-high"></i>
+                                <span>Leitor de tela</span>
+                            </div>
+                            <input type="checkbox" class="check-acessibilidade">
+                        </label>
+                    </div>
+
+                    <div class="opcao-topo opcao-acessibilidade">
+                        <label>
+                            <div class="acessibilidade-info">
+                                <i class="fa-solid fa-link"></i>
+                                <span>Destacar links</span>
+                            </div>
+                            <input type="checkbox" class="check-acessibilidade">
+                        </label>
+                    </div>
+
+                    <div class="opcao-topo opcao-acessibilidade">
+                        <label>
+                            <div class="acessibilidade-info">
+                                <i class="fa-solid fa-person-walking"></i>
+                                <span>Reduzir animações</span>
+                            </div>
+                            <input type="checkbox" class="check-acessibilidade">
+                        </label>
+                    </div>
+
+                    <div class="opcao-topo opcao-acessibilidade">
+                        <label>
+                            <div class="acessibilidade-info">
+                                <i class="fa-solid fa-text-height"></i>
+                                <span>Texto mais legível</span>
+                            </div>
+                            <input type="checkbox" class="check-acessibilidade">
+                        </label>
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- Header logado -->
+    <header class="header">
+
+        <div class="header-conteudo">
+
+            <!-- Usuário -->
+            <div class="usuario">
+
+                <div class="foto-header">
+                    <img src="img/perfil/jigglypuff.webp" alt="Foto do perfil">
+                </div>
+
+                <div class="usuario-texto">
+                    <small>BEM-VINDA,</small>
+                    <strong>lokinha_fofa11</strong>
+                </div>
+
+            </div>
+
+            <!-- Perfil -->
+            <a href="perfil.html" class="header-icone perfil" title="Perfil">
+                <i class="fa-solid fa-user"></i>
+            </a>
+
+            <!-- Relacionamentos -->
+            <a href="relacionamentos.html" class="header-icone relacionamentos" title="Relacionamentos">
+                <i class="fa-solid fa-heart"></i>
+            </a>
+
+            <div class="header-separador"></div>
+
+            <!-- Moedas -->
+            <div class="contador moedas" title="Moedas">
+                <i class="fa-solid fa-coins"></i>
+                <span>1.250</span>
+            </div>
+
+            <!-- Diamantes -->
+            <div class="contador diamantes" title="Diamantes">
+                <i class="fa-solid fa-gem"></i>
+                <span>35</span>
+            </div>
+
+            <div class="header-separador"></div>
+
+            <!-- Configurações -->
+            <a href="config.html" class="header-icone" title="Configurações">
+                <i class="fa-solid fa-gear"></i>
+            </a>
+
+        </div>
+
+    </header>
+
+    <!-- Principal -->
+    <main>
+
+        <section class="hero">
+
+            <span class="brilho brilho1"></span>
+            <span class="brilho brilho2"></span>
+            <span class="brilho brilho3"></span>
+
+            <div class="hero-conteudo">
+
+                <!-- Chamada principal -->
+                <div class="hero-principal">
+
+                    <div class="mini-etiqueta">
+                        ESCOLHAS • PERSONAGENS • HISTÓRIA
+                    </div>
+
+                    <img src="img/logo.png" alt="FLOPO" class="logo-principal">
+
+                    <h1 class="hero-titulo">
+                        Uma história diferente começa aqui.
+                    </h1>
+
+                    <p class="hero-frase">
+                        Conheça personagens inesquecíveis, construa relações e faça escolhas
+                        que podem mudar completamente o rumo da sua história.
+                    </p>
+
+                    <div class="acoes">
+
+                        <a href="jogar.html" class="iniciar-historia">
+                            INICIE SUA HISTÓRIA
+                        </a>
+
+                        <a href="painel.html" class="continuar-historia">
+                            OU CONTINUE-A
+                        </a>
+
+                    </div>
+
+                    <div class="recursos">
+
+                        <div class="recurso">
+                            <i class="fa-solid fa-heart"></i>
+                            Sistema de afinidade
+                        </div>
+
+                        <div class="recurso">
+                            <i class="fa-solid fa-comments"></i>
+                            Diálogos com escolhas
+                        </div>
+
+                        <div class="recurso">
+                            <i class="fa-solid fa-code-branch"></i>
+                            Caminhos diferentes
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <!-- Painel lateral -->
+                <div class="painel">
+
+                    <div class="painel-topo">
+
+                        <div>
+                            <small>CONHEÇA QUEM VOCÊ ENCONTRARÁ</small>
+                            <strong>Principais NPCs</strong>
+                        </div>
+
+                        <span class="npc-contador" id="npcContador">
+                            01 / 08
+                        </span>
+
+                    </div>
+
+                    <div class="npc-card">
+
+                        <img src="img/npcs/aghatanunes.png"
+                             alt="NPC"
+                             class="npc-imagem"
+                             id="npcImagem">
+
+                        <div class="npc-nome">
+
+                            <span>NPC EM DESTAQUE</span>
+
+                            <a href="https://www.famousbirthdays.com/people/aghata-rocha-nunes.html"
+                               target="_blank"
+                               id="npcNome">
+                                AGHATA NUNES
+                            </a>
+
+                        </div>
+
+                    </div>
+
+                    <div class="npc-info">
+
+                        <div class="famous-texto">
+                            MAIS INFORMAÇÕES EM
+                            <strong>FAMOUS BIRTHDAYS</strong>
+                        </div>
+
+                        <div class="famous-home">
+                            <img src="img/famousbirthdays_logo.svg" alt="Famous Birthdays">
+                        </div>
+
+                    </div>
+
+                    <!-- Plataformas -->
+                    <div class="jogue-tambem">
+
+                        <span>JOGUE TAMBÉM POR</span>
+
+                        <div class="plataformas">
+
+                            <a href="index.html" class="plataforma">
+                                <i class="fa-solid fa-desktop"></i>
+                                <span>Via Web</span>
+                            </a>
+
+                            <a href="https://play.google.com/store"
+                               target="_blank"
+                               class="plataforma">
+                                <i class="fa-brands fa-google-play"></i>
+                                <span>Play Store</span>
+                            </a>
+
+                            <a href="https://www.apple.com/app-store/"
+                               target="_blank"
+                               class="plataforma">
+                                <i class="fa-brands fa-apple"></i>
+                                <span>App Store</span>
+                            </a>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- Informações rápidas -->
+            <div class="hero-faixa">
+
+                <div class="faixa-item">
+                    <i class="fa-solid fa-heart"></i>
+
+                    <div>
+                        <strong>Relacionamentos</strong>
+                        <span>Suas respostas têm impacto</span>
+                    </div>
+                </div>
+
+                <div class="faixa-item">
+                    <i class="fa-solid fa-gamepad"></i>
+
+                    <div>
+                        <strong>Gratuito</strong>
+                        <span>Jogue diretamente pela web</span>
+                    </div>
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+
+        <div class="footer-conteudo">
+
+            <!-- Links -->
+            <div class="footer-links">
+                <a href="suporte.html">Contato / Suporte</a>
+                <a href="faq.html">FAQ</a>
+                <a href="termos.html">Termos de Uso</a>
+                <a href="privacidade.html">Política de Privacidade</a>
+                <a href="mencoes-legais.html">Menções Legais</a>
+                <a href="creditos.html">Créditos</a>
+                <a href="acessibilidade.html">Acessibilidade</a>
+                <a href="sobre.html">Sobre o FLOPO</a>
+                <a href="diretrizes.html">Diretrizes da Comunidade</a>
+                <a href="licencas.html">Licenças</a>
+            </div>
+
+            <!-- Criadores -->
+            <div class="footer-criadores">
+
+                <span class="footer-titulo">Criado por</span>
+
+                <div class="criadores">
+
+                    <a href="https://www.instagram.com/aammaciel/" target="_blank">
+                        <i class="fa-brands fa-instagram"></i>
+                        Athus A. Maciel
+                    </a>
+
+                    <a href="https://www.instagram.com/eloha__silvaz/" target="_blank">
+                        <i class="fa-brands fa-instagram"></i>
+                        Eloha Silva
+                    </a>
+
+                    <a href="https://www.instagram.com/isabellebarros.__/" target="_blank">
+                        <i class="fa-brands fa-instagram"></i>
+                        Isabelle Barros
+                    </a>
+
+                    <a href="https://www.instagram.com/luanna_.rodrigues/" target="_blank">
+                        <i class="fa-brands fa-instagram"></i>
+                        Luanna Rodrigues
+                    </a>
+
+                    <a href="https://www.instagram.com/sarahvnasc_/" target="_blank">
+                        <i class="fa-brands fa-instagram"></i>
+                        Sarah V. Nascimento
+                    </a>
+
+                </div>
+
+            </div>
+
+            <!-- Selos -->
+            <div class="footer-selos">
+
+                <a href="https://www.w3.org/html/logo/"
+                   target="_blank"
+                   class="selo">
+
+                    <img src="https://www.w3.org/html/logo/downloads/HTML5_Logo_64.png"
+                         alt="HTML5">
+
+                    <div>
+                        <strong>HTML5</strong>
+                        <span>Tecnologia web</span>
+                    </div>
+
+                </a>
+
+                <a href="https://validator.w3.org/"
+                   target="_blank"
+                   class="selo">
+
+                    <i class="fa-solid fa-code"></i>
+
+                    <div>
+                        <strong>W3C</strong>
+                        <span>Padrões da web</span>
+                    </div>
+
+                </a>
+
+                <a href="https://www.w3.org/WAI/standards-guidelines/wcag/"
+                   target="_blank"
+                   class="selo">
+
+                    <i class="fa-solid fa-universal-access"></i>
+
+                    <div>
+                        <strong>WCAG</strong>
+                        <span>Acessibilidade digital</span>
+                    </div>
+
+                </a>
+
+                <a href="privacidade.html" class="selo">
+
+                    <i class="fa-solid fa-shield-halved"></i>
+
+                    <div>
+                        <strong>LGPD</strong>
+                        <span>Privacidade de dados</span>
+                    </div>
+
+                </a>
+
+            </div>
+
+            <!-- Final -->
+            <div class="footer-final">
+                <span>© 2026 FLOPO. Todos os direitos reservados.</span>
+                <span class="footer-separador"></span>
+                <span>Criado em 2026</span>
+                <span class="footer-separador"></span>
+                <span>Brasil</span>
+                <span class="footer-separador"></span>
+                <span>Versão 1.0.0</span>
+            </div>
+
+        </div>
+
+    </footer>
+
+    <!-- JavaScript somente para o carrossel -->
+    <script>
+        /* NPCs */
+        let npcs = [
+            ["img/npcs/aghatanunes.png", "AGHATA NUNES", "https://www.famousbirthdays.com/people/aghata-rocha-nunes.html"],
+            ["img/npcs/lunanunes.png", "LUNA NUNES", "https://www.famousbirthdays.com/names/luna.html"],
+            ["img/npcs/ygonamoura.png", "YGONA MOURA", "https://www.famousbirthdays.com/people/ygona-moura.html"],
+            ["img/npcs/valeriaalmeida.png", "VALÉRIA ALMEIDA", "https://www.famousbirthdays.com/people/val--ria-almeida.html"],
+            ["img/npcs/alineborel.png", "ALINE BOREL", "https://www.famousbirthdays.com/names/aline.html"],
+            ["img/npcs/mariajosecururu.png", "MARIA JOSÉ CURURU", "https://www.famousbirthdays.com/names/maria.html"],
+            ["img/npcs/kyliegui.png", "KYLIE GUI", "https://www.famousbirthdays.com/names/kylie.html"],
+            ["img/npcs/jiafeidai.png", "JIAFEI DAI", "https://www.famousbirthdays.com/people/jiafei-dai.html"]
+        ];
+
+        let npcAtual = 0;
+
+        function trocarNpc() {
+
+            npcAtual++;
+
+            if (npcAtual === npcs.length) {
+                npcAtual = 0;
+            }
+
+            document.getElementById("npcImagem").style.opacity = "0";
+
+            setTimeout(function() {
+
+                document.getElementById("npcImagem").src =
+                    npcs[npcAtual][0];
+
+                document.getElementById("npcNome").innerText =
+                    npcs[npcAtual][1];
+
+                document.getElementById("npcNome").href =
+                    npcs[npcAtual][2];
+
+                let numero = npcAtual + 1;
+
+                if (numero < 10) {
+                    numero = "0" + numero;
+                }
+
+                document.getElementById("npcContador").innerText =
+                    numero + " / 08";
+
+                document.getElementById("npcImagem").style.opacity = "1";
+
+            },250);
+
+        }
+
+        setInterval(trocarNpc,3500);
+    </script>
+
+</body>
+</html>
