@@ -1,0 +1,1442 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>EP 01 — O começo de tudo | FLOPO</title>
+    <link rel="icon" type="image/png" href="img/favicon.png">
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <style>
+        * {
+            box-sizing: border-box
+        }
+
+        body {
+            margin: 0;
+            background: #171318;
+            color: white;
+            font-family: Nunito, sans-serif;
+            overflow: hidden
+        }
+
+        button {
+            font: inherit;
+            cursor: pointer;
+            border: 0
+        }
+
+        #game {
+            height: 100vh;
+            min-height: 560px;
+            position: relative;
+            overflow: hidden;
+            background: #171318
+        }
+
+        .topbar {
+            height: 66px;
+            position: absolute;
+            z-index: 20;
+            inset: 0 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0 25px;
+            background: linear-gradient(#140e12dd, #140e1222)
+        }
+
+        .back {
+            position: fixed;
+            top: 15px;
+            left: 25px;
+            z-index: 1000;
+            background: #ffffff22;
+            color: white;
+            border: 1px solid #ffffff40;
+            border-radius: 12px;
+            padding: 9px 15px;
+            font-weight: 800
+        }
+
+        .ep-title {
+            font-weight: 900;
+            letter-spacing: 1px;
+            text-shadow: 0 2px 5px #000;
+            text-align: center
+        }
+
+        .scene-count {
+            position: absolute;
+            right: 25px;
+            font-weight: 800;
+            color: #ffe2eb
+        }
+
+        #scene {
+            position: absolute;
+            inset: 0;
+            background: #594c48 center/cover no-repeat
+        }
+
+        #scene:after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(#0002, transparent 40%, #0004);
+            pointer-events: none
+        }
+
+        #character {
+            position: absolute;
+            z-index: 3;
+            bottom: 155px;
+            left: 50%;
+            transform: translateX(-50%);
+            height: min(62vh, 510px);
+            max-width: 42vw;
+            object-fit: contain;
+            object-position: bottom;
+            filter: drop-shadow(0 5px 10px #0005);
+            display: none
+        }
+
+        .dialogue {
+            position: absolute;
+            z-index: 8;
+            left: 50%;
+            bottom: 22px;
+            transform: translateX(-50%);
+            width: min(850px, calc(100% - 40px));
+            min-height: 130px;
+            padding: 19px 24px;
+            background: #1d161bf0;
+            border: 2px solid #e8a3b5bf;
+            border-radius: 18px;
+            box-shadow: 0 8px 25px #0006;
+            cursor: pointer
+        }
+
+        .speaker {
+            font-size: 14px;
+            color: #f3a9bf;
+            font-weight: 900;
+            letter-spacing: 1px;
+            margin-bottom: 6px;
+            text-transform: uppercase
+        }
+
+        .dialogue-text {
+            font-size: 17px;
+            line-height: 1.45;
+            font-weight: 700;
+            white-space: pre-line
+        }
+
+        .dialogue-hint {
+            text-align: right;
+            font-size: 11px;
+            color: #d7bdc6;
+            margin-top: 8px;
+            animation: blink 1.2s infinite
+        }
+
+        .system-dialogue .dialogue-hint {
+            display: none
+        }
+
+        @keyframes blink {
+            50% {
+                opacity: .2
+            }
+        }
+
+        .choices {
+            position: absolute;
+            z-index: 10;
+            left: 50%;
+            bottom: 35px;
+            transform: translateX(-50%);
+            width: min(650px, calc(100% - 35px));
+            display: flex;
+            flex-direction: column;
+            gap: 10px
+        }
+
+        .choice {
+            background: #fff5f9f5;
+            color: #552738;
+            border: 2px solid #d88da4;
+            border-radius: 13px;
+            padding: 13px 17px;
+            text-align: left;
+            font-size: 14px;
+            font-weight: 900;
+            box-shadow: 0 4px 10px #0003
+        }
+
+        .choice:hover {
+            background: #f8dce5
+        }
+
+        .amoro {
+            position: absolute;
+            z-index: 12;
+            right: 18px;
+            top: 82px;
+            width: 205px;
+            background: #1d161be0;
+            border: 1px solid #ffffff35;
+            border-radius: 16px;
+            padding: 12px
+        }
+
+        .amoro h3 {
+            font-size: 13px;
+            margin: 0 0 10px;
+            color: #ffdce6;
+            letter-spacing: .8px
+        }
+
+        .npc-meter {
+            margin: 10px 0
+        }
+
+        .npc-name {
+            font-size: 12px;
+            font-weight: 900;
+            margin-bottom: 5px
+        }
+
+        .meter {
+            height: 8px;
+            border-radius: 20px;
+            background: #55434b;
+            overflow: hidden
+        }
+
+        .meter-fill {
+            height: 100%;
+            width: 50%;
+            background: #e89ab1;
+            border-radius: 20px;
+            transition: width .25s
+        }
+
+        .meter-number {
+            font-size: 10px;
+            text-align: right;
+            color: #eacbd5;
+            margin-top: 3px
+        }
+
+        .action-panel {
+            position: absolute;
+            z-index: 15;
+            left: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            padding: 13px 10px;
+            background: #22181eb8;
+            border: 1px solid #ffffff38;
+            border-radius: 22px;
+            backdrop-filter: blur(5px)
+        }
+
+        .action-btn {
+            position: relative;
+            width: 52px;
+            height: 52px;
+            border-radius: 50%;
+            background: #fff2f5;
+            color: #6d2c41;
+            border: 2px solid #e8a3b5;
+            font-size: 23px;
+            display: grid;
+            place-items: center;
+            box-shadow: 0 3px 8px #0004
+        }
+
+        .action-btn i {
+            font-size: 20px
+        }
+
+        .action-btn::after {
+            content: attr(data-tooltip);
+            position: absolute;
+            left: 65px;
+            top: 50%;
+            transform: translate(-8px, -50%);
+            background: #1d161bf5;
+            color: #ffe2eb;
+            border: 1px solid #e8a3b5;
+            border-radius: 10px;
+            padding: 9px 14px;
+            font-size: 12px;
+            font-weight: 900;
+            white-space: nowrap;
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+            transition: .2s ease;
+            box-shadow: 0 4px 12px #0005;
+            z-index: 100
+        }
+
+        .action-btn:hover::after,
+        .action-btn:focus-visible::after {
+            opacity: 1;
+            visibility: visible;
+            transform: translate(0, -50%)
+        }
+
+        .action-btn:hover {
+            background: #f8dce5
+        }
+
+        .andar-icon {
+            transform: rotate(270deg)
+        }
+
+        #popup {
+            position: absolute;
+            z-index: 30;
+            inset: 0;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            background: #000a
+        }
+
+        .popup-card {
+            width: min(390px, calc(100% - 35px));
+            padding: 28px;
+            text-align: center;
+            background: #fff5e9;
+            color: #512738;
+            border-radius: 20px;
+            border: 3px solid #e8a3b5
+        }
+
+        .popup-card h2 {
+            margin: 0 0 10px;
+            font-size: 23px
+        }
+
+        .popup-card p {
+            font-weight: 800;
+            margin: 0 0 18px
+        }
+
+        .main-btn {
+            background: #702b3d;
+            color: white;
+            border-radius: 12px;
+            padding: 12px 22px;
+            font-weight: 900
+        }
+
+        .fullscreen {
+            position: absolute;
+            z-index: 40;
+            inset: 0;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 30px
+        }
+
+        #slide-screen {
+            background: #050505 center/cover no-repeat;
+            cursor: pointer;
+            isolation: isolate
+        }
+
+        #slide-screen::before {
+            content: "";
+            position: absolute;
+            z-index: 1;
+            inset: 0;
+            background: #000;
+            opacity: 0;
+            transition: opacity .7s ease;
+            pointer-events: none
+        }
+
+        #slide-screen.is-black::before {
+            opacity: 1
+        }
+
+        .slide-caption {
+            position: absolute;
+            z-index: 2;
+            bottom: 35px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: min(850px, calc(100% - 35px));
+            padding: 20px 25px;
+            background: #1a1313e8;
+            border: 2px solid #e8a3b5;
+            border-radius: 17px;
+            font-size: 17px;
+            font-weight: 800;
+            line-height: 1.5;
+            text-align: left
+        }
+
+        .slide-caption::after {
+            content: "Toque para continuar ▸";
+            display: block;
+            text-align: right;
+            font-size: 11px;
+            color: #d7bdc6;
+            margin-top: 10px;
+            animation: blink 1.2s infinite
+        }
+
+        #black-screen {
+            background: #050505;
+            color: white;
+            flex-direction: column;
+            justify-content: space-between;
+            padding: 55px 25px
+        }
+
+        .countdown-popup {
+            width: min(650px, 100%);
+            padding: 20px 25px;
+            background: #fff5e9;
+            color: #512738;
+            border: 3px solid #e8a3b5;
+            border-radius: 18px;
+            font-size: 17px;
+            font-weight: 900;
+            text-align: center;
+            box-shadow: 0 5px 20px #0008
+        }
+
+        #countdown {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 90px;
+            font-weight: 900
+        }
+
+        /* A tela de falha permanece preta; somente a camada vermelha faz a transição. */
+        #fail-screen {
+            background: #050505;
+            color: #130b0e;
+            flex-direction: column;
+            gap: 18px;
+            font-size: 25px;
+            font-weight: 1000;
+            padding: 30px;
+            overflow: hidden;
+            isolation: isolate
+        }
+
+        #fail-red-layer {
+            position: absolute;
+            inset: 0;
+            background: #a82032;
+            opacity: 0;
+            transition: opacity .8s ease;
+            z-index: 0;
+            pointer-events: none
+        }
+
+        #fail-screen.is-revealing #fail-red-layer {
+            opacity: 1
+        }
+
+        #fail-screen>*:not(#fail-red-layer) {
+            position: relative;
+            z-index: 1
+        }
+
+        .restart-message {
+            font-size: 17px;
+            font-weight: 900
+        }
+
+        #start-screen {
+            background: linear-gradient(#140c1166, #140c11cc), url('img/banner_index.png') center/cover;
+            flex-direction: column;
+            gap: 18px
+        }
+
+        .start-logo {
+            width: 470px;
+            max-width: 95%;
+            display: block;
+            margin-bottom: 18px;
+            filter: drop-shadow(0 10px 10px rgba(31, 14, 18, .18))
+        }
+
+        #start-screen p {
+            font-size: 17px;
+            font-weight: 800;
+            margin: 0
+        }
+
+        #end-screen {
+            background: #050505;
+            color: white;
+            flex-direction: column
+        }
+
+        .ending-content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 25px;
+            width: 100%
+        }
+
+        .ending-title {
+            font-size: 27px;
+            font-weight: 900;
+            text-align: center
+        }
+
+        .polaroid {
+            width: min(330px, 75vw);
+            padding: 12px 12px 38px;
+            background: #fff;
+            box-shadow: 0 8px 30px #0009;
+            transform: rotate(-3deg)
+        }
+
+        .polaroid img {
+            display: block;
+            width: 100%;
+            aspect-ratio: 4/5;
+            object-fit: cover
+        }
+
+        .hidden {
+            display: none !important
+        }
+
+        @media(max-width:700px) {
+            .topbar {
+                height: 58px;
+                padding: 0 12px
+            }
+
+            .ep-title {
+                font-size: 12px
+            }
+
+            .back {
+                padding: 8px 10px;
+                font-size: 12px
+            }
+
+            .amoro {
+                top: 67px;
+                right: 9px;
+                width: 155px;
+                padding: 9px
+            }
+
+            .amoro h3 {
+                font-size: 11px
+            }
+
+            .npc-name {
+                font-size: 10px
+            }
+
+            #character {
+                height: 48vh;
+                max-width: 65vw;
+                bottom: 185px
+            }
+
+            .dialogue {
+                bottom: 12px;
+                width: calc(100% - 20px);
+                padding: 14px 15px;
+                min-height: 125px
+            }
+
+            .dialogue-text {
+                font-size: 14px
+            }
+
+            .choices {
+                bottom: 20px;
+                width: calc(100% - 25px);
+                gap: 8px
+            }
+
+            .choice {
+                font-size: 12px;
+                padding: 11px 12px
+            }
+
+            .action-panel {
+                left: 8px;
+                padding: 8px 6px;
+                gap: 8px
+            }
+
+            .action-btn {
+                width: 43px;
+                height: 43px
+            }
+
+            .slide-caption {
+                font-size: 14px;
+                bottom: 18px;
+                padding: 15px
+            }
+
+            .slide-caption::after {
+                font-size: 10px
+            }
+
+            .countdown-popup {
+                font-size: 14px;
+                padding: 16px
+            }
+
+            #countdown {
+                font-size: 75px
+            }
+
+            #fail-screen {
+                font-size: 21px
+            }
+
+            .restart-message {
+                font-size: 14px
+            }
+
+            .ending-title {
+                font-size: 21px
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div id="game">
+        <button class="back" onclick="goBack()">← Voltar</button>
+        <header class="topbar">
+            <div class="ep-title">EPISÓDIO 01 — O COMEÇO DE TUDO</div>
+            <div class="scene-count">01 / 10</div>
+        </header>
+        <div id="scene"></div><img id="character" alt="Personagem">
+        <div class="action-panel hidden" id="action-panel">
+            <button class="action-btn" title="Ir" data-tooltip="Ir para outro local" onclick="actionGo()"><i
+                    class="fa-solid fa-shoe-prints andar-icon"></i></button>
+            <button class="action-btn" title="Conversar" data-tooltip="Conversar com personagens"
+                onclick="actionTalk()"><i class="fa-solid fa-comment"></i></button>
+            <button class="action-btn" title="Tarefa" data-tooltip="Realizar tarefa" onclick="actionTask()"><i
+                    class="fa-solid fa-book-open"></i></button>
+        </div>
+        <aside class="amoro hidden" id="amoro">
+            <h3>AMORÔMETRO</h3>
+            <div class="npc-meter">
+                <div class="npc-name">Aghata Nunes</div>
+                <div class="meter">
+                    <div class="meter-fill" id="aghata-fill"></div>
+                </div>
+                <div class="meter-number" id="aghata-number">50%</div>
+            </div>
+            <div class="npc-meter">
+                <div class="npc-name">Maria José Cururu</div>
+                <div class="meter">
+                    <div class="meter-fill" id="maria-fill"></div>
+                </div>
+                <div class="meter-number" id="maria-number">50%</div>
+            </div>
+        </aside>
+        <section class="dialogue hidden" id="dialogue">
+            <div class="speaker" id="speaker"></div>
+            <div class="dialogue-text" id="dialogue-text"></div>
+            <div class="dialogue-hint">Toque para continuar ▸</div>
+        </section>
+        <div class="choices hidden" id="choices"></div>
+        <section class="fullscreen" id="start-screen"><img src="img/logo.png" alt="FLOPO" class="start-logo">
+            <p>EPISÓDIO 01 — O COMEÇO DE TUDO</p><button class="main-btn" onclick="startEpisode()">COMEÇAR
+                EPISÓDIO</button>
+        </section>
+        <section class="fullscreen" id="slide-screen">
+            <div class="slide-caption" id="slide-caption"></div>
+        </section>
+        <section class="fullscreen" id="black-screen">
+            <div class="countdown-popup">Ouça os conselhos de Aghata e Maria José e volte rapidamente para casa, está
+                escurecendo!</div>
+            <div id="countdown">5</div><button class="main-btn" onclick="goHomeInTime()">VOLTAR PARA CASA</button>
+        </section>
+        <section class="fullscreen" id="fail-screen">
+            <div id="fail-red-layer"></div>
+            <div>Você não conseguiu. Tenha mais cuidado da próxima vez.</div>
+            <div class="restart-message">Episódio reiniciando em <span id="restart-countdown">3</span>...</div>
+        </section>
+        <section class="fullscreen" id="end-screen">
+            <div class="ending-content">
+                <div class="ending-title">Continua nos próximos episódios...</div>
+                <div class="polaroid"><img src="img/episodios/ep01/artes especiais/ep01_polaroid.png"
+                        alt="Arte especial do episódio 1"></div>
+            </div>
+        </section>
+        <div id="popup">
+            <div class="popup-card">
+                <h2 id="popup-title">Tarefa concluída!</h2>
+                <p id="popup-text">Você recebeu 20 moedas.</p><button class="main-btn"
+                    onclick="closePopup()">Continuar</button>
+            </div>
+        </div>
+    </div>
+  
+<script>
+    const $ = id => document.getElementById(id);
+
+    let phase = "start";
+    let countdownTimer = null;
+    let countdownValue = 5;
+    let aghataAffinity = 50;
+    let mariaAffinity = 50;
+    let dialogueQueue = [];
+    let dialogueIndex = 0;
+    let currentAction = "";
+    let taskDone = false;
+    let waitingChoiceResponse = false;
+    let pendingChoiceNext = null;
+    let mariaChoice1Done = false;
+    let mariaChoice2Done = false;
+    let mariaChoice3Done = false;
+    let slideTransitionTimer = null;
+
+    const slides = [
+        {
+            image: "img/episodios/ep01/slide01.png",
+            text: "Desde pequeno, vivi na cidade com meus pais. Minha infância era tranquila, entre brincadeiras, estudos e descobertas. Mas, quando cheguei ao 4º ano, tudo mudou. Por motivos familiares, fui enviado para morar com meus avós, na Ilha Esquecida de Floptropika. Foi aí que acabei deixando a escola para trás..."
+        },
+        {
+            image: "img/episodios/ep01/slide02.png",
+            text: "O tempo passou e eu cresci na ilha. Aprendi a conhecer cada canto, conviver com os moradores e aproveitar os dias simples. Mesmo assim, sempre senti que havia algo maior esperando por mim."
+        },
+        {
+            image: "img/episodios/ep01/slide03.png",
+            text: "Agora já tenho idade para ajudar meus avós nas tarefas da fazenda. Gosto deles e sou grato por tudo, mas meu maior sonho é revisitar a cidade, conquistar minha independência e descobrir o que existe além desta ilha."
+        }
+    ];
+
+    const returnSlides = [
+        {
+            image: "img/episodios/ep01/slide04.png",
+            text: "Vovô, vovó! Saí por pouco tempo, mas senti saudade."
+        },
+        {
+            image: "img/episodios/ep01/slide05.png",
+            text: "Podemos conversar sobre a ilha?"
+        }
+    ];
+
+    function hideScreens() {
+        [
+            "start-screen",
+            "slide-screen",
+            "black-screen",
+            "fail-screen",
+            "end-screen"
+        ].forEach(id => {
+            $(id).style.display = "none";
+        });
+    }
+
+    function say(name, text) {
+        $("dialogue").classList.remove("hidden");
+        $("speaker").textContent = name;
+        $("dialogue-text").textContent = text;
+
+        if (name === "SISTEMA") {
+            $("dialogue").classList.add("system-dialogue");
+        } else {
+            $("dialogue").classList.remove("system-dialogue");
+        }
+    }
+
+    function hideDialogue() {
+        $("dialogue").classList.add("hidden");
+    }
+
+    function background(path) {
+        $("scene").style.backgroundImage = `url('${path}')`;
+    }
+
+    function character(path) {
+        $("character").src = path;
+        $("character").style.display = "block";
+    }
+
+    function noCharacter() {
+        $("character").style.display = "none";
+    }
+
+    function actions(type) {
+        currentAction = type;
+        $("action-panel").classList.remove("hidden");
+        $("action-panel").style.display = "flex";
+    }
+
+    function noActions() {
+        $("action-panel").classList.add("hidden");
+        $("action-panel").style.display = "none";
+    }
+
+    function updateMeters() {
+        $("aghata-fill").style.width = aghataAffinity + "%";
+        $("aghata-number").textContent = aghataAffinity + "%";
+
+        $("maria-fill").style.width = mariaAffinity + "%";
+        $("maria-number").textContent = mariaAffinity + "%";
+    }
+
+    function affinity(who, n) {
+        if (who === "aghata") {
+            aghataAffinity = Math.max(
+                0,
+                Math.min(100, aghataAffinity + n)
+            );
+        } else {
+            mariaAffinity = Math.max(
+                0,
+                Math.min(100, mariaAffinity + n)
+            );
+        }
+
+        updateMeters();
+        updateSprite();
+    }
+
+    function updateSprite() {
+        if (phase === "aghata") {
+            character(
+                aghataAffinity > 55
+                    ? "img/npcs/aghatanunesfelizpng.png"
+                    : aghataAffinity < 45
+                        ? "img/npcs/aghatanunestristepng.png"
+                        : "img/npcs/aghatanunespng.png"
+            );
+        }
+
+        if (phase === "maria") {
+            character(
+                mariaAffinity < 50
+                    ? "img/npcs/mariajosecururubravapng.png"
+                    : "img/npcs/mariajosecururupng.png"
+            );
+        }
+    }
+
+    function fadeSlideToBlack(callback) {
+        const screen = $("slide-screen");
+
+        if (slideTransitionTimer) {
+            clearTimeout(slideTransitionTimer);
+        }
+
+        screen.style.display = "flex";
+        screen.classList.add("is-black");
+
+        slideTransitionTimer = setTimeout(() => {
+            slideTransitionTimer = null;
+
+            if (callback) {
+                callback();
+            }
+        }, 700);
+    }
+
+    function startEpisode() {
+        hideScreens();
+        phase = "slides";
+        showSlide(0);
+    }
+
+    function showSlide(i) {
+        if (phase !== "slides") return;
+
+        if (i >= slides.length) {
+            fadeSlideToBlack(() => {
+                $("slide-screen").style.display = "none";
+                $("slide-screen").onclick = null;
+                taskIntro();
+            });
+
+            return;
+        }
+
+        const screen = $("slide-screen");
+
+        screen.onclick = null;
+        screen.classList.add("is-black");
+        screen.style.backgroundImage = `url('${slides[i].image}')`;
+        $("slide-caption").textContent = slides[i].text;
+        screen.style.display = "flex";
+
+        void screen.offsetWidth;
+
+        requestAnimationFrame(() => {
+            screen.classList.remove("is-black");
+        });
+
+        screen.onclick = () => {
+            if (phase !== "slides") return;
+
+            screen.onclick = null;
+
+            fadeSlideToBlack(() => showSlide(i + 1));
+        };
+    }
+
+    function taskIntro() {
+        $("slide-screen").style.display = "none";
+        $("slide-screen").onclick = null;
+
+        phase = "taskIntro";
+
+        background("img/episodios/ep01/cenarios/plantacao.png");
+        noCharacter();
+
+        $("amoro").classList.remove("hidden");
+        updateMeters();
+
+        say(
+            "SISTEMA",
+            "Seus avós precisam de ajuda hoje. Sua primeira tarefa é colher trigo na plantação. Vá até o campo para começar."
+        );
+
+        actions("goField");
+    }
+
+    function actionGo() {
+        if (phase === "taskIntro") {
+            noActions();
+
+            phase = "field";
+
+            background("img/episodios/ep01/cenarios/plantacao_closeup.png");
+
+            say(
+                "SISTEMA",
+                "Você chegou à plantação de trigo. Agora é só realizar a tarefa!"
+            );
+
+            actions("harvest");
+        }
+    }
+
+    function actionTask() {
+        if (phase === "field" && currentAction === "harvest") {
+            noActions();
+
+            $("popup-title").textContent = "Tarefa concluída!";
+            $("popup-text").textContent = "Você recebeu 20 moedas por ajudar seus avós.";
+            $("popup").style.display = "flex";
+
+            taskDone = true;
+        }
+    }
+
+    function actionTalk() {
+        if (phase === "meetAghata") {
+            noActions();
+            startAghata();
+        } else if (phase === "meetMaria") {
+            noActions();
+            startMaria();
+        }
+    }
+
+    function closePopup() {
+        $("popup").style.display = "none";
+
+        if (phase === "field" && taskDone) {
+            phase = "meetAghata";
+
+            background("img/episodios/ep01/cenarios/plantacao.png");
+            character("img/npcs/aghatanunespng.png");
+
+            say(
+                "SISTEMA",
+                "Tarefa finalizada! Agora vá conversar com Aghata Nunes."
+            );
+
+            actions("talkAghata");
+        }
+    }
+
+    function choices(items, who, next) {
+        const box = $("choices");
+
+        box.innerHTML = "";
+        box.classList.remove("hidden");
+
+        hideDialogue();
+
+        waitingChoiceResponse = false;
+        pendingChoiceNext = next;
+
+        items.forEach(item => {
+            const b = document.createElement("button");
+
+            b.className = "choice";
+            b.textContent = item.text;
+
+            b.onclick = () => {
+                if (waitingChoiceResponse) return;
+
+                affinity(who, item.value);
+                box.classList.add("hidden");
+
+                const resposta = item.text.replace(/^“|”$/g, "");
+
+                say("Você", resposta);
+
+                waitingChoiceResponse = true;
+            };
+
+            box.appendChild(b);
+        });
+    }
+
+    function startAghata() {
+        phase = "aghata";
+
+        character("img/npcs/aghatanunespng.png");
+
+        dialogueQueue = [
+            [
+                "Aghata Nunes",
+                "Olha só quem apareceu! Como foi a tarefa? Já está se acostumando a ajudar seus avós?"
+            ],
+            [
+                "Você",
+                "Foi tranquila. Mas confesso que ainda penso bastante em conhecer a cidade."
+            ],
+            [
+                "Aghata Nunes",
+                "Eu imagino. Só que essa ilha guarda umas coisas bem estranhas. Tem gente que evita certos lugares e ninguém gosta muito de falar sobre isso."
+            ],
+            [
+                "Você",
+                "Que tipo de coisas estranhas?"
+            ],
+            [
+                "Aghata Nunes",
+                "Mistérios antigos, histórias que o pessoal conta baixinho... Eu não quero te assustar. Talvez a Cururu possa te contar mais, só não chame ela assim. Ha, ha, ha!"
+            ],
+            [
+                "Você",
+                "Ah, agora eu fiquei curioso. Acho que quero descobrir o que está acontecendo por aqui."
+            ],
+            [
+                "Aghata Nunes",
+                "Ha, ha! Bom... de qualquer forma, seus avós são pessoas boas, então não se esqueça de avisar onde vai. E, se precisar, pode contar comigo."
+            ]
+        ];
+
+        dialogueIndex = 0;
+
+        say(...dialogueQueue[0]);
+    }
+
+    function nextAghata() {
+        if (phase !== "aghata") return;
+
+        dialogueIndex++;
+
+        if (dialogueIndex === 2) {
+            updateSprite();
+            say(...dialogueQueue[dialogueIndex]);
+
+            choices([
+                {
+                    text: "“Sério? Agora quero saber de tudo!”",
+                    value: 5
+                },
+                {
+                    text: "“Isso parece conversa para assustar turista.”",
+                    value: -5
+                }
+            ], "aghata", nextAghata);
+
+            return;
+        }
+
+        if (dialogueIndex === 5) {
+            choices([
+                {
+                    text: "“Vou descobrir esse mistério, pode apostar.”",
+                    value: 5
+                },
+                {
+                    text: "“Melhor eu ficar longe disso.”",
+                    value: 2
+                }
+            ], "aghata", nextAghata);
+
+            return;
+        }
+
+        if (dialogueIndex >= dialogueQueue.length) {
+            phase = "meetMaria";
+
+            noCharacter();
+
+            say(
+                "SISTEMA",
+                "Aghata mencionou um mistério da ilha. Fale com Maria José Cururu para descobrir mais informações."
+            );
+
+            actions("talkMaria");
+
+            return;
+        }
+
+        updateSprite();
+        say(...dialogueQueue[dialogueIndex]);
+    }
+
+    function startMaria() {
+        phase = "maria";
+
+        character("img/npcs/mariajosecururupng.png");
+
+        mariaChoice1Done = false;
+        mariaChoice2Done = false;
+        mariaChoice3Done = false;
+
+        dialogueQueue = [
+            [
+                "Maria José Cururu",
+                "O que foi agora? Se veio pedir alguma coisa, seja rápido. Não tenho o dia inteiro."
+            ],
+            [
+                "Você",
+                "A Aghata comentou que existem mistérios estranhos nesta ilha. Você sabe do que ela está falando?"
+            ],
+            [
+                "Maria José Cururu",
+                "Até que enfim alguém resolveu perguntar. Olhe ao seu redor, querido. O farol está desativado, a estação foi abandonada, os prédios estão caindo aos pedaços... Parece até que o tempo parou nesta ilha. A cidade, por outro lado, não faz questão nenhuma de mudar isso."
+            ],
+            [
+                "Maria José Cururu",
+                "Não me interrompa, peste! Antigamente, ainda havia gente de fora por aqui. Até que começaram aqueles boatos... Dizem que um grupo de funcionários da companhia de estudos marítimos encontrou alguma coisa na ilha. Uma coisa tão horrível que muitos voltaram para a cidade completamente perturbados e avisaram a prefeitura."
+            ],
+            [
+                "Maria José Cururu",
+                "Depois disso, as visitas diminuíram, os investimentos desapareceram e, de repente, ninguém mais queria saber deste lugar. Mas, claro, deve ser só mais uma historinha para assustar os desavisados. Ha, ha!"
+            ],
+            [
+                "Você",
+                "Aposto que você nem acredita nisso."
+            ],
+            [
+                "Maria José Cururu",
+                "Eu acredito que tem gente que não cuida da própria vida. Mas também não sou besta de andar por aí de noite."
+            ],
+            [
+                "Maria José Cururu",
+                "Chega! De qualquer forma, já falei demais."
+            ]
+        ];
+
+        dialogueIndex = 0;
+
+        say(...dialogueQueue[0]);
+    }
+
+    function nextMaria() {
+        if (phase !== "maria") return;
+
+        if (dialogueIndex === 2 && !mariaChoice1Done) {
+            mariaChoice1Done = true;
+
+            choices([
+                {
+                    text: "“Você acha que esse boato é verdadeiro?”",
+                    value: 5
+                },
+                {
+                    text: "“Isso parece conversa para assustar turista.”",
+                    value: -5
+                },
+                {
+                    text: "“Talvez a cidade só não queira gastar dinheiro aqui.”",
+                    value: -10
+                }
+            ], "maria", nextMaria);
+
+            return;
+        }
+
+        if (dialogueIndex === 4 && !mariaChoice2Done) {
+            mariaChoice2Done = true;
+
+            choices([
+                {
+                    text: "“Então encontraram alguma coisa mesmo?”",
+                    value: 5
+                },
+                {
+                    text: "“Você está inventando isso para chamar atenção?”",
+                    value: -10
+                },
+                {
+                    text: "“E ninguém tentou investigar?”",
+                    value: 5
+                }
+            ], "maria", nextMaria);
+
+            return;
+        }
+
+        if (dialogueIndex === 6 && !mariaChoice3Done) {
+            mariaChoice3Done = true;
+
+            choices([
+                {
+                    text: "“Então você também tem medo!”",
+                    value: -5
+                },
+                {
+                    text: "“Entendi. Obrigado por me contar.”",
+                    value: 5
+                },
+                {
+                    text: "“Claro que não, você só está fazendo drama.”",
+                    value: -10
+                }
+            ], "maria", nextMaria);
+
+            return;
+        }
+
+        dialogueIndex++;
+
+        if (dialogueIndex >= dialogueQueue.length) {
+            countdownStart();
+            return;
+        }
+
+        updateSprite();
+        say(...dialogueQueue[dialogueIndex]);
+    }
+
+    function countdownStart() {
+        phase = "countdown";
+
+        hideDialogue();
+        $("choices").classList.add("hidden");
+
+        noCharacter();
+        noActions();
+
+        $("amoro").classList.add("hidden");
+
+        $("black-screen").style.display = "flex";
+
+        countdownValue = 5;
+        $("countdown").textContent = countdownValue;
+
+        countdownTimer = setInterval(() => {
+            countdownValue--;
+
+            $("countdown").textContent = countdownValue;
+
+            if (countdownValue <= 0) {
+                clearInterval(countdownTimer);
+                countdownTimer = null;
+
+                phase = "fail";
+
+                $("black-screen").style.display = "none";
+
+                const fail = $("fail-screen");
+
+                fail.classList.remove("is-revealing");
+                fail.style.display = "flex";
+
+                void fail.offsetWidth;
+
+                requestAnimationFrame(() => {
+                    fail.classList.add("is-revealing");
+                });
+
+                let restartValue = 3;
+
+                $("restart-countdown").textContent = restartValue;
+
+                countdownTimer = setInterval(() => {
+                    if (restartValue <= 1) {
+                        clearInterval(countdownTimer);
+                        countdownTimer = null;
+
+                        restartEpisode();
+
+                        return;
+                    }
+
+                    restartValue--;
+
+                    $("restart-countdown").textContent = restartValue;
+                }, 1000);
+            }
+        }, 1000);
+    }
+
+    function goHomeInTime() {
+        if (phase !== "countdown" || countdownValue <= 0) return;
+
+        clearInterval(countdownTimer);
+        countdownTimer = null;
+
+        $("black-screen").style.display = "none";
+
+        phase = "returnSlides";
+
+        showReturnSlide(0);
+    }
+
+    function showReturnSlide(index) {
+        if (phase !== "returnSlides") return;
+
+        const screen = $("slide-screen");
+
+        if (index >= returnSlides.length) {
+            fadeSlideToBlack(() => {
+                screen.style.display = "none";
+                screen.onclick = null;
+
+                phase = "end";
+
+                $("end-screen").style.display = "flex";
+            });
+
+            return;
+        }
+
+        screen.onclick = null;
+        screen.classList.add("is-black");
+
+        screen.style.backgroundImage = `url('${returnSlides[index].image}')`;
+        $("slide-caption").textContent = returnSlides[index].text;
+
+        screen.style.display = "flex";
+
+        void screen.offsetWidth;
+
+        requestAnimationFrame(() => {
+            screen.classList.remove("is-black");
+        });
+
+        screen.onclick = () => {
+            if (phase !== "returnSlides") return;
+
+            screen.onclick = null;
+
+            fadeSlideToBlack(() => showReturnSlide(index + 1));
+        };
+    }
+
+    function restartEpisode() {
+        if (countdownTimer !== null) {
+            clearInterval(countdownTimer);
+            countdownTimer = null;
+        }
+
+        if (slideTransitionTimer !== null) {
+            clearTimeout(slideTransitionTimer);
+            slideTransitionTimer = null;
+        }
+
+        const fail = $("fail-screen");
+
+        fail.classList.remove("is-revealing");
+        fail.style.display = "none";
+
+        $("black-screen").style.display = "none";
+        $("end-screen").style.display = "none";
+        $("popup").style.display = "none";
+
+        $("choices").classList.add("hidden");
+
+        $("slide-screen").style.display = "none";
+        $("slide-screen").classList.add("is-black");
+        $("slide-screen").onclick = null;
+
+        hideDialogue();
+        noActions();
+        noCharacter();
+
+        $("amoro").classList.add("hidden");
+
+        aghataAffinity = 50;
+        mariaAffinity = 50;
+
+        taskDone = false;
+        waitingChoiceResponse = false;
+        pendingChoiceNext = null;
+
+        mariaChoice1Done = false;
+        mariaChoice2Done = false;
+        mariaChoice3Done = false;
+
+        dialogueQueue = [];
+        dialogueIndex = 0;
+        currentAction = "";
+
+        updateMeters();
+
+        phase = "start";
+
+        $("start-screen").style.display = "flex";
+    }
+
+    function goBack() {
+        window.location.href = "painel_eps.html";
+    }
+
+    $("dialogue").addEventListener("click", () => {
+        if (!$("choices").classList.contains("hidden")) return;
+
+        if (waitingChoiceResponse) {
+            waitingChoiceResponse = false;
+
+            const next = pendingChoiceNext;
+            pendingChoiceNext = null;
+
+            if (next) next();
+
+            return;
+        }
+
+        if (phase === "aghata") {
+            nextAghata();
+        } else if (phase === "maria") {
+            nextMaria();
+        }
+    });
+
+    $("start-screen").style.display = "flex";
+</script>
+
+</body>
+
+</html>
